@@ -7,6 +7,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
+import com.sherif.smartsuite.capture.RecordingsStore
 import com.sherif.smartsuite.ui.CaptureUiState
 import com.sherif.smartsuite.ui.HomeUiState
 import com.sherif.smartsuite.ui.QrUiState
@@ -32,9 +33,10 @@ class ScreenPreviewTest {
     @get:Rule
     val composeRule = createComposeRule()
 
+    // The preview uses the same formatter the app uses at runtime, so the size direction is real.
     private val recordings = listOf(
-        RecordingItem("SmartSuite_1.mp4", "content://demo/1", "18.4 MB"),
-        RecordingItem("SmartSuite_2.mp4", "content://demo/2", "7.1 MB")
+        RecordingItem("SmartSuite_1.mp4", "content://demo/1", RecordingsStore.formatSize(19_293_798L)),
+        RecordingItem("SmartSuite_2.mp4", "content://demo/2", RecordingsStore.formatSize(7_444_480L))
     )
 
     private val nodes = listOf(
