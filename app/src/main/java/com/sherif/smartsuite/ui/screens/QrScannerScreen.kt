@@ -1,10 +1,14 @@
 package com.sherif.smartsuite.ui.screens
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.camera.core.Camera
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -21,29 +25,38 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.sherif.smartsuite.R
 import com.sherif.smartsuite.qr.QrAnalyzer
+import com.sherif.smartsuite.qr.QrImageReader
 import com.sherif.smartsuite.ui.QrPayload
 import com.sherif.smartsuite.ui.QrUiState
 import com.sherif.smartsuite.ui.SuiteScaffold
@@ -61,6 +74,24 @@ fun QrScannerScreen(
     onOpenLink: (String) -> Unit,
     onTabSelected: (Int) -> Unit
 ) {
+    val context = LocalContext.current
+    var flashOn by remember { mutableStateOf(false) }
+    var galleryError by remember { mutableStateOf(false) }
+
+    val galleryLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.GetContent()
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        QrImageReader.read(context, uri) { payload ->
+            if (payload != null) {
+                galleryError = false
+                onDetected(payload)
+            } else {
+                galleryError = true
+            }
+        }
+    }
+
     SuiteScaffold(selected = 2, onTabSelected = onTabSelected) { padding ->
         Column(
             modifier = Modifier
@@ -83,14 +114,14 @@ fun QrScannerScreen(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(340.dp)
+                    .height(330.dp)
                     .clip(RoundedCornerShape(26.dp))
                     .background(Color(0xFF191128)),
                 contentAlignment = Alignment.Center
             ) {
                 ScannerFrameOverlay()
                 if (state.cameraGranted) {
-                    CameraPreview(onDetected = onDetected)
+                    CameraPreview(flashOn = flashOn, onDetected = onDetected)
                     Text(
                         text = stringResource(R.string.qr_scanning),
                         style = MaterialTheme.typography.labelLarge,
@@ -99,6 +130,18 @@ fun QrScannerScreen(
                             .align(Alignment.BottomCenter)
                             .padding(18.dp)
                     )
+                    IconButton(
+                        onClick = { flashOn = !flashOn },
+                        modifier = Modifier.align(Alignment.TopEnd)
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_wifi),
+                            contentDescription = stringResource(
+                                if (flashOn) R.string.qr_flash_off else R.string.qr_flash_on
+                            ),
+                            tint = if (flashOn) Mint else Color.White
+                        )
+                    }
                 } else {
                     Column(
                         modifier = Modifier.padding(24.dp),
@@ -130,18 +173,26 @@ fun QrScannerScreen(
                 }
             }
 
-            if (state.cameraError != null) {
-                Spacer(Modifier.height(10.dp))
-                Card(
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
-                    shape = RoundedCornerShape(14.dp)
-                ) {
-                    Text(
-                        text = state.cameraError,
-                        style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.padding(12.dp)
-                    )
+            Spacer(Modifier.height(12.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                FilledTonalButton(onClick = { galleryLauncher.launch("image/*") }, modifier = Modifier.weight(1f)) {
+                    Icon(painter = painterResource(R.drawable.ic_camera), contentDescription = null)
+                    Spacer(Modifier.size(8.dp))
+                    Text(stringResource(R.string.qr_scan_from_gallery))
                 }
+                if (state.payload != null) {
+                    OutlinedButton(onClick = onRescan, modifier = Modifier.weight(1f)) {
+                        Text(stringResource(R.string.qr_scan_again))
+                    }
+                }
+            }
+            if (galleryError) {
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    text = stringResource(R.string.qr_gallery_error),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.error
+                )
             }
 
             Spacer(Modifier.height(16.dp))
@@ -162,6 +213,31 @@ fun QrScannerScreen(
                     modifier = Modifier.padding(16.dp)
                 )
             }
+
+            Spacer(Modifier.height(16.dp))
+            Text(
+                text = stringResource(R.string.qr_history),
+                style = MaterialTheme.typography.titleMedium,
+                color = VioletDeep
+            )
+            Spacer(Modifier.height(6.dp))
+            if (state.history.isEmpty()) {
+                Text(
+                    text = stringResource(R.string.qr_history_empty),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            } else {
+                state.history.forEach { entry ->
+                    Text(
+                        text = entry,
+                        style = MaterialTheme.typography.labelSmall,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(vertical = 2.dp)
+                    )
+                }
+            }
         }
 
         val payload = state.payload
@@ -181,21 +257,20 @@ private fun ScannerFrameOverlay() {
             .clip(RoundedCornerShape(28.dp))
             .background(Color.White.copy(alpha = 0.07f))
     ) {
-        androidx.compose.foundation.Canvas(modifier = Modifier.fillMaxSize()) {
+        Canvas(modifier = Modifier.fillMaxSize()) {
             val stroke = 5.dp.toPx()
             val arm = 44.dp.toPx()
             val accent = Color(0xFF9FE3C8)
             val w = size.width
             val h = size.height
-            // four corner brackets
-            drawLine(accent, androidx.compose.ui.geometry.Offset(0f, 0f), androidx.compose.ui.geometry.Offset(arm, 0f), stroke)
-            drawLine(accent, androidx.compose.ui.geometry.Offset(0f, 0f), androidx.compose.ui.geometry.Offset(0f, arm), stroke)
-            drawLine(accent, androidx.compose.ui.geometry.Offset(w, 0f), androidx.compose.ui.geometry.Offset(w - arm, 0f), stroke)
-            drawLine(accent, androidx.compose.ui.geometry.Offset(w, 0f), androidx.compose.ui.geometry.Offset(w, arm), stroke)
-            drawLine(accent, androidx.compose.ui.geometry.Offset(0f, h), androidx.compose.ui.geometry.Offset(arm, h), stroke)
-            drawLine(accent, androidx.compose.ui.geometry.Offset(0f, h), androidx.compose.ui.geometry.Offset(0f, h - arm), stroke)
-            drawLine(accent, androidx.compose.ui.geometry.Offset(w, h), androidx.compose.ui.geometry.Offset(w - arm, h), stroke)
-            drawLine(accent, androidx.compose.ui.geometry.Offset(w, h), androidx.compose.ui.geometry.Offset(w, h - arm), stroke)
+            drawLine(accent, Offset(0f, 0f), Offset(arm, 0f), stroke)
+            drawLine(accent, Offset(0f, 0f), Offset(0f, arm), stroke)
+            drawLine(accent, Offset(w, 0f), Offset(w - arm, 0f), stroke)
+            drawLine(accent, Offset(w, 0f), Offset(w, arm), stroke)
+            drawLine(accent, Offset(0f, h), Offset(arm, h), stroke)
+            drawLine(accent, Offset(0f, h), Offset(0f, h - arm), stroke)
+            drawLine(accent, Offset(w, h), Offset(w - arm, h), stroke)
+            drawLine(accent, Offset(w, h), Offset(w, h - arm), stroke)
         }
     }
 }
@@ -212,12 +287,13 @@ private fun PayloadSheet(payload: QrPayload, onOpenLink: (String) -> Unit, onRes
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(
-                painter = when (payload) {
-                    is QrPayload.Link -> painterResource(R.drawable.ic_link)
-                    is QrPayload.Wifi -> painterResource(R.drawable.ic_wifi)
-                    is QrPayload.Otp -> painterResource(R.drawable.ic_lock)
-                    is QrPayload.Text -> painterResource(R.drawable.ic_link)
-                },
+                painter = painterResource(
+                    when (payload) {
+                        is QrPayload.Wifi -> R.drawable.ic_wifi
+                        is QrPayload.Otp -> R.drawable.ic_lock
+                        else -> R.drawable.ic_link
+                    }
+                ),
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary
             )
@@ -269,12 +345,17 @@ private fun LabeledValue(label: String, value: String) {
 }
 
 @Composable
-private fun CameraPreview(onDetected: (QrPayload) -> Unit) {
+private fun CameraPreview(flashOn: Boolean, onDetected: (QrPayload) -> Unit) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val executor = remember { Executors.newSingleThreadExecutor() }
     val analyzer = remember { QrAnalyzer(onDetected) }
     val previewView = remember { PreviewView(context) }
+    var camera by remember { mutableStateOf<Camera?>(null) }
+
+    LaunchedEffect(flashOn) {
+        runCatching { camera?.cameraControl?.enableTorch(flashOn) }
+    }
 
     DisposableEffect(Unit) {
         val future = ProcessCameraProvider.getInstance(context)
@@ -287,7 +368,7 @@ private fun CameraPreview(onDetected: (QrPayload) -> Unit) {
                 .also { it.setAnalyzer(executor, analyzer) }
             runCatching {
                 provider.unbindAll()
-                provider.bindToLifecycle(
+                camera = provider.bindToLifecycle(
                     lifecycleOwner,
                     CameraSelector.DEFAULT_BACK_CAMERA,
                     preview,

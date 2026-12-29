@@ -44,12 +44,12 @@ object RecordingsStore {
     }
 
     fun formatSize(bytes: Long): String {
-        // The leading left-to-right mark keeps "18.4 MB" in that order inside an RTL layout.
-        val lrm = "\u200E"
+        // LTR isolation keeps "18.4 MB" in that order inside an Arabic paragraph.
+        val lrm = "\u2066"
         return when {
-            bytes >= 1024L * 1024L -> lrm + String.format("%.1f MB", bytes / (1024.0 * 1024.0))
-            bytes >= 1024L -> lrm + String.format("%.0f KB", bytes / 1024.0)
-            else -> lrm + "$bytes B"
+            bytes >= 1024L * 1024L -> lrm + String.format("%.1f MB", bytes / (1024.0 * 1024.0)) + "\u2069"
+            bytes >= 1024L -> lrm + String.format("%.0f KB", bytes / 1024.0) + "\u2069"
+            else -> lrm + "$bytes B" + "\u2069"
         }
     }
 }

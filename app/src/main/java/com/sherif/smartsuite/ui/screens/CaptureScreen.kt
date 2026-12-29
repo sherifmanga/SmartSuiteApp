@@ -18,10 +18,12 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -45,8 +47,12 @@ fun CaptureScreen(
     state: CaptureUiState,
     onStart: () -> Unit,
     onStop: () -> Unit,
+    onPause: () -> Unit,
+    onScreenshot: () -> Unit,
     onPickFolder: () -> Unit,
     onGrantOverlay: () -> Unit,
+    onToggleOverlay: (Boolean) -> Unit,
+    onSelectSide: (Boolean) -> Unit,
     onGrantNotifications: () -> Unit,
     onShare: (RecordingItem) -> Unit,
     onTabSelected: (Int) -> Unit
@@ -72,14 +78,20 @@ fun CaptureScreen(
             Spacer(Modifier.height(18.dp))
 
             Card(
-                colors = CardDefaults.cardColors(containerColor = if (state.isRecording) Peach else Lilac),
+                colors = CardDefaults.cardColors(
+                    containerColor = when {
+                        state.isPaused -> Mint
+                        state.isRecording -> Peach
+                        else -> Lilac
+                    }
+                ),
                 shape = RoundedCornerShape(24.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(modifier = Modifier.padding(18.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
-                            painter = if (state.isRecording) painterResource(R.drawable.ic_record) else painterResource(R.drawable.ic_layers),
+                            painter = painterResource(R.drawable.ic_record),
                             contentDescription = null,
                             tint = VioletDeep,
                             modifier = Modifier.size(22.dp)
@@ -87,7 +99,11 @@ fun CaptureScreen(
                         Spacer(Modifier.size(8.dp))
                         Text(
                             text = stringResource(
-                                if (state.isRecording) R.string.capture_status_recording else R.string.capture_status_idle
+                                when {
+                                    state.isPaused -> R.string.capture_status_paused
+                                    state.isRecording -> R.string.capture_status_recording
+                                    else -> R.string.capture_status_idle
+                                }
                             ),
                             style = MaterialTheme.typography.titleMedium,
                             color = VioletDeep
@@ -97,27 +113,44 @@ fun CaptureScreen(
                     Text(
                         text = stringResource(
                             R.string.capture_codec,
-                            "\u200E" + (state.codec ?: stringResource(R.string.capture_codec_unknown))
+                            "\u2066" + (state.codec ?: stringResource(R.string.capture_codec_unknown)) + "\u2069"
                         ),
                         style = MaterialTheme.typography.labelSmall,
                         color = VioletDeep.copy(alpha = 0.8f)
                     )
                     Spacer(Modifier.height(14.dp))
-                    if (state.isRecording) {
-                        Button(
-                            onClick = onStop,
-                            colors = ButtonDefaults.buttonColors(containerColor = VioletDeep),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Icon(painter = painterResource(R.drawable.ic_stop), contentDescription = null)
-                            Spacer(Modifier.size(8.dp))
-                            Text(stringResource(R.string.capture_stop))
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        if (state.isRecording) {
+                            Button(
+                                onClick = onStop,
+                                colors = ButtonDefaults.buttonColors(containerColor = VioletDeep),
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Icon(painter = painterResource(R.drawable.ic_stop), contentDescription = null)
+                                Spacer(Modifier.size(8.dp))
+                                Text(stringResource(R.string.capture_stop))
+                            }
+                            OutlinedButton(onClick = onPause, modifier = Modifier.weight(1f)) {
+                                Text(
+                                    stringResource(
+                                        if (state.isPaused) R.string.capture_resume else R.string.capture_pause
+                                    )
+                                )
+                            }
+                        } else {
+                            Button(onClick = onStart, modifier = Modifier.weight(1f)) {
+                                Icon(painter = painterResource(R.drawable.ic_record), contentDescription = null)
+                                Spacer(Modifier.size(8.dp))
+                                Text(stringResource(R.string.capture_start))
+                            }
                         }
-                    } else {
-                        Button(onClick = onStart, modifier = Modifier.fillMaxWidth()) {
-                            Icon(painter = painterResource(R.drawable.ic_record), contentDescription = null)
+                    }
+                    if (state.isRecording) {
+                        Spacer(Modifier.height(8.dp))
+                        OutlinedButton(onClick = onScreenshot, modifier = Modifier.fillMaxWidth()) {
+                            Icon(painter = painterResource(R.drawable.ic_camera), contentDescription = null)
                             Spacer(Modifier.size(8.dp))
-                            Text(stringResource(R.string.capture_start))
+                            Text(stringResource(R.string.capture_take_screenshot))
                         }
                     }
                 }
@@ -137,7 +170,7 @@ fun CaptureScreen(
                 Spacer(Modifier.height(10.dp))
                 Surface(color = Mint, shape = RoundedCornerShape(14.dp)) {
                     Text(
-                        text = stringResource(R.string.capture_saved, state.savedLabel),
+                        text = stringResource(R.string.capture_saved, "\u2066${state.savedLabel}\u2069"),
                         style = MaterialTheme.typography.bodyMedium,
                         color = VioletDeep,
                         modifier = Modifier.padding(12.dp)
@@ -147,22 +180,59 @@ fun CaptureScreen(
 
             Spacer(Modifier.height(16.dp))
 
+            Surface(color = MaterialTheme.colorScheme.surfaceVariant, shape = RoundedCornerShape(18.dp)) {
+                Column(modifier = Modifier.padding(14.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = stringResource(R.string.capture_overlay_toggle),
+                                style = MaterialTheme.typography.titleMedium
+                            )
+                            Text(
+                                text = stringResource(
+                                    if (state.overlayGranted) R.string.capture_overlay_body
+                                    else R.string.capture_overlay_denied
+                                ),
+                                style = MaterialTheme.typography.labelSmall
+                            )
+                        }
+                        Switch(checked = state.overlayEnabled, onCheckedChange = onToggleOverlay)
+                    }
+                    if (state.overlayEnabled) {
+                        Spacer(Modifier.height(10.dp))
+                        Text(
+                            text = stringResource(R.string.capture_overlay_side),
+                            style = MaterialTheme.typography.labelSmall
+                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            FilterChip(
+                                selected = !state.overlayOnLeft,
+                                onClick = { onSelectSide(false) },
+                                label = { Text(stringResource(R.string.capture_side_right)) }
+                            )
+                            FilterChip(
+                                selected = state.overlayOnLeft,
+                                onClick = { onSelectSide(true) },
+                                label = { Text(stringResource(R.string.capture_side_left)) }
+                            )
+                        }
+                    }
+                    if (!state.overlayGranted) {
+                        Spacer(Modifier.height(8.dp))
+                        OutlinedButton(onClick = onGrantOverlay) {
+                            Text(stringResource(R.string.capture_overlay_grant))
+                        }
+                    }
+                }
+            }
+
+            Spacer(Modifier.height(10.dp))
             SettingRow(
                 iconRes = R.drawable.ic_folder,
                 title = stringResource(R.string.capture_folder_title),
                 body = state.folderLabel ?: stringResource(R.string.capture_folder_app),
                 actionLabel = stringResource(R.string.capture_folder_pick),
                 onAction = onPickFolder
-            )
-            Spacer(Modifier.height(10.dp))
-            SettingRow(
-                iconRes = R.drawable.ic_layers,
-                title = stringResource(R.string.capture_overlay_title),
-                body = stringResource(
-                    if (state.overlayGranted) R.string.capture_overlay_body else R.string.capture_overlay_denied
-                ),
-                actionLabel = if (state.overlayGranted) null else stringResource(R.string.capture_overlay_grant),
-                onAction = onGrantOverlay
             )
             if (!state.notificationsGranted) {
                 Spacer(Modifier.height(10.dp))
@@ -215,10 +285,12 @@ private fun SettingRow(
                 .padding(14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column(modifier = Modifier
-                .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.surface)
-                .padding(8.dp)) {
+            Column(
+                modifier = Modifier
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.surface)
+                    .padding(8.dp)
+            ) {
                 Icon(painter = painterResource(iconRes), contentDescription = null, tint = MaterialTheme.colorScheme.primary)
             }
             Spacer(Modifier.size(12.dp))

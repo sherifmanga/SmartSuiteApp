@@ -248,14 +248,14 @@ private fun VaultGraphCanvas(nodes: List<VaultNode>) {
         accountPositions.forEachIndexed { index, position ->
             val services = nodes[index].services
             GraphLayout.orbit(position, services.size, ringRadius * 0.38f).forEachIndexed { sIndex, servicePoint ->
-                val label = services[sIndex].take(1)
+                val label = services[sIndex].take(3)
                 Text(
                     text = label,
                     style = MaterialTheme.typography.labelSmall,
                     color = VioletDeep,
                     modifier = Modifier.offset {
                         IntOffset(
-                            (servicePoint.x - with(density) { 5.dp.toPx() }).roundToInt(),
+                            (servicePoint.x - with(density) { 9.dp.toPx() }).roundToInt(),
                             (servicePoint.y - with(density) { 7.dp.toPx() }).roundToInt()
                         )
                     }

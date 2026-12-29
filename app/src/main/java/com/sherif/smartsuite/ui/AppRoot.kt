@@ -48,6 +48,7 @@ fun AppRoot(onToggleLanguage: () -> Unit) {
     var recordings by remember { mutableStateOf(RecordingsStore.list(context)) }
 
     val isRecording by CaptureState.isRecording.collectAsState()
+    val isPaused by CaptureState.isPaused.collectAsState()
     val codec by CaptureState.codec.collectAsState()
     val lastSaved by CaptureState.lastSaved.collectAsState()
     val captureError by CaptureState.error.collectAsState()
@@ -57,6 +58,9 @@ fun AppRoot(onToggleLanguage: () -> Unit) {
     var folderLabel by remember { mutableStateOf(CapturePrefs.folderLabel(context)) }
     var cameraGranted by remember { mutableStateOf(false) }
     var qrPayload by remember { mutableStateOf<QrPayload?>(null) }
+    var qrHistory by remember { mutableStateOf<List<String>>(emptyList()) }
+    var overlayEnabled by remember { mutableStateOf(CapturePrefs.overlayEnabled(context)) }
+    var overlayOnLeft by remember { mutableStateOf(CapturePrefs.overlayOnLeft(context)) }
 
     fun refreshVault() {
         scope.launch {
@@ -165,6 +169,9 @@ fun AppRoot(onToggleLanguage: () -> Unit) {
         1 -> CaptureScreen(
             state = CaptureUiState(
                 isRecording = isRecording,
+                isPaused = isPaused,
+                overlayEnabled = overlayEnabled,
+                overlayOnLeft = overlayOnLeft,
                 codec = codec,
                 folderLabel = folderLabel,
                 overlayGranted = overlayGranted,
@@ -179,7 +186,25 @@ fun AppRoot(onToggleLanguage: () -> Unit) {
                 projectionLauncher.launch(manager.createScreenCaptureIntent())
             },
             onStop = { ScreenCaptureService.stop(context) },
+            onPause = { ScreenCaptureService.togglePause(context) },
+            onScreenshot = { ScreenCaptureService.screenshot(context) },
             onPickFolder = { folderLauncher.launch(null) },
+            onToggleOverlay = { enabled ->
+                overlayEnabled = enabled
+                CapturePrefs.setOverlayEnabled(context, enabled)
+                if (enabled && !Settings.canDrawOverlays(context)) {
+                    context.startActivity(
+                        Intent(
+                            Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                            Uri.parse("package:" + context.packageName)
+                        )
+                    )
+                }
+            },
+            onSelectSide = { onLeft ->
+                overlayOnLeft = onLeft
+                CapturePrefs.setOverlayOnLeft(context, onLeft)
+            },
             onGrantOverlay = {
                 context.startActivity(
                     Intent(
@@ -196,10 +221,14 @@ fun AppRoot(onToggleLanguage: () -> Unit) {
         2 -> QrScannerScreen(
             state = QrUiState(
                 cameraGranted = cameraGranted,
-                payload = qrPayload
+                payload = qrPayload,
+                history = qrHistory
             ),
             onGrantCamera = { cameraPermission.launch(android.Manifest.permission.CAMERA) },
-            onDetected = { payload -> if (qrPayload == null) qrPayload = payload },
+            onDetected = { payload ->
+                qrPayload = payload
+                qrHistory = (listOf(payload.raw) + qrHistory).take(5)
+            },
             onRescan = { qrPayload = null },
             onOpenLink = { url ->
                 runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }

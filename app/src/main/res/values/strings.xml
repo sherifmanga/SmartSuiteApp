@@ -105,4 +105,26 @@
 
     <string name="common_ok">OK</string>
     <string name="common_cancel">Cancel</string>
+    <string name="capture_overlay_toggle">Floating button</string>
+    <string name="capture_overlay_side">Floating button side</string>
+    <string name="capture_side_right">Right</string>
+    <string name="capture_side_left">Left</string>
+    <string name="capture_mode">Capture mode</string>
+    <string name="capture_mode_video">Video</string>
+    <string name="capture_mode_image">Screenshot</string>
+    <string name="capture_take_screenshot">Take a screenshot</string>
+    <string name="capture_pause">Pause</string>
+    <string name="capture_resume">Resume</string>
+    <string name="capture_status_paused">Paused</string>
+    <string name="capture_menu_video">Video</string>
+    <string name="capture_menu_image">Image</string>
+    <string name="capture_menu_pause">Pause</string>
+    <string name="capture_menu_stop">Stop</string>
+    <string name="capture_screenshot_saved">Screenshot saved %1$s</string>
+    <string name="qr_scan_from_gallery">Scan an image</string>
+    <string name="qr_flash_on">Turn the flash on</string>
+    <string name="qr_flash_off">Turn the flash off</string>
+    <string name="qr_history">Recent scans</string>
+    <string name="qr_history_empty">No scans yet</string>
+    <string name="qr_gallery_error">No readable code in that image</string>
 </resources>

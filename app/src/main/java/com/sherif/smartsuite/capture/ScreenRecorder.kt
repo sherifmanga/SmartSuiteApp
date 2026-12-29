@@ -26,6 +26,7 @@ class ScreenRecorder(
     private var encoder: MediaCodec? = null
     private var muxer: MediaMuxer? = null
     private var virtualDisplay: VirtualDisplay? = null
+    private var inputSurface: android.view.Surface? = null
     private var drainThread: Thread? = null
     private var handlerThread: HandlerThread? = null
 
@@ -66,6 +67,7 @@ class ScreenRecorder(
         }
         codec.configure(format, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
         val surface = codec.createInputSurface()
+        inputSurface = surface
         codec.start()
 
         val thread = HandlerThread("smart-suite-muxer").also { it.start() }
@@ -122,6 +124,14 @@ class ScreenRecorder(
         } catch (error: Exception) {
             Log.e("ScreenRecorder", "encoder loop failed", error)
         }
+    }
+
+    fun pause() {
+        runCatching { virtualDisplay?.setSurface(null) }
+    }
+
+    fun resume() {
+        runCatching { virtualDisplay?.setSurface(inputSurface) }
     }
 
     fun stop() {

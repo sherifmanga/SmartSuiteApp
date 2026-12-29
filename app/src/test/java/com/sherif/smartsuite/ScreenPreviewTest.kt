@@ -85,8 +85,12 @@ class ScreenPreviewTest {
             ),
             onStart = {},
             onStop = {},
+            onPause = {},
+            onScreenshot = {},
             onPickFolder = {},
             onGrantOverlay = {},
+            onToggleOverlay = {},
+            onSelectSide = {},
             onGrantNotifications = {},
             onShare = {},
             onTabSelected = {}
@@ -96,11 +100,25 @@ class ScreenPreviewTest {
     @Test
     fun qrScannerScreen() = capture("qr_scanner_ar") {
         QrScannerScreen(
-            state = QrUiState(cameraGranted = false),
+            state = QrUiState(
+                cameraGranted = false,
+                history = listOf("https://example.com/wifi", "otpauth://totp/GitHub:user")
+            ),
             onGrantCamera = {},
             onDetected = {},
             onRescan = {},
             onOpenLink = {},
+            onTabSelected = {}
+        )
+    }
+
+    @Test
+    fun vaultLockedScreen() = capture("vault_locked_ar") {
+        VaultGraphScreen(
+            state = VaultUiState(unlocked = false, biometricAvailable = true),
+            onUnlock = {},
+            onSearch = {},
+            onAdd = { _, _ -> },
             onTabSelected = {}
         )
     }

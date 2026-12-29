@@ -1,87 +1,59 @@
 package com.sherif.smartsuite.qr
 
+import android.content.Context
+import android.net.Uri
+import androidx.camera.core.ExperimentalGetImage
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.ImageProxy
-import com.google.zxing.BarcodeFormat
-import com.google.zxing.BinaryBitmap
-import com.google.zxing.DecodeHintType
-import com.google.zxing.MultiFormatReader
-import com.google.zxing.PlanarYUVLuminanceSource
-import com.google.zxing.common.HybridBinarizer
+import com.google.mlkit.vision.barcode.BarcodeScanner
+import com.google.mlkit.vision.barcode.BarcodeScanning
+import com.google.mlkit.vision.common.InputImage
 import com.sherif.smartsuite.ui.QrPayload
 
 /**
- * Decodes barcodes from camera frames with ZXing on the device. No network, no bundled model:
- * the luminance plane of each frame is decoded locally and the reader is reset between frames.
+ * On-device scanning with the bundled ML Kit barcode model: the model ships inside the APK, so
+ * scanning works with no network and without Google Play services.
  */
 class QrAnalyzer(private val onDetected: (QrPayload) -> Unit) : ImageAnalysis.Analyzer {
 
-    private val reader = MultiFormatReader().apply {
-        setHints(
-            mapOf(
-                DecodeHintType.POSSIBLE_FORMATS to listOf(
-                    BarcodeFormat.QR_CODE,
-                    BarcodeFormat.DATA_MATRIX,
-                    BarcodeFormat.CODE_128,
-                    BarcodeFormat.CODE_39,
-                    BarcodeFormat.EAN_13
-                )
-            )
-        )
+    private val scanner: BarcodeScanner = BarcodeScanning.getClient()
+
+    @ExperimentalGetImage
+    override fun analyze(image: ImageProxy) {
+        val mediaImage = image.image
+        if (mediaImage == null) {
+            image.close()
+            return
+        }
+        val input = InputImage.fromMediaImage(mediaImage, image.imageInfo.rotationDegrees)
+        scanner.process(input)
+            .addOnSuccessListener { barcodes ->
+                val raw = barcodes.firstOrNull { it.rawValue != null }?.rawValue
+                if (raw != null) onDetected(QrParser.parse(raw))
+            }
+            .addOnCompleteListener { image.close() }
     }
 
     fun close() {
-        reader.reset()
+        runCatching { scanner.close() }
     }
+}
 
-    override fun analyze(image: ImageProxy) {
-        try {
-            val text = decode(image)
-            if (text != null) onDetected(QrParser.parse(text))
-        } catch (_: Throwable) {
-            // A frame without a readable code is the normal case; keep scanning.
-        } finally {
-            image.close()
+/** Reads a code out of a picture the user picked from the gallery, still fully on device. */
+object QrImageReader {
+    fun read(context: Context, uri: Uri, onResult: (QrPayload?) -> Unit) {
+        val input = runCatching { InputImage.fromFilePath(context, uri) }.getOrNull()
+        if (input == null) {
+            onResult(null)
+            return
         }
-    }
-
-    private fun decode(image: ImageProxy): String? {
-        val plane = image.planes.firstOrNull() ?: return null
-        val buffer = plane.buffer
-        val width = image.width
-        val height = image.height
-        val rowStride = plane.rowStride
-        val pixelStride = plane.pixelStride
-        if (width <= 0 || height <= 0) return null
-
-        val luminance = ByteArray(width * height)
-        val row = ByteArray(rowStride)
-        buffer.rewind()
-        var destination = 0
-        for (y in 0 until height) {
-            val readable = minOf(rowStride, buffer.remaining())
-            if (readable <= 0) break
-            buffer.get(row, 0, readable)
-            if (pixelStride == 1) {
-                System.arraycopy(row, 0, luminance, destination, minOf(width, readable))
-            } else {
-                var x = 0
-                while (x < width && x * pixelStride < readable) {
-                    luminance[destination + x] = row[x * pixelStride]
-                    x++
-                }
+        val scanner = BarcodeScanning.getClient()
+        scanner.process(input)
+            .addOnSuccessListener { barcodes ->
+                val raw = barcodes.firstOrNull { it.rawValue != null }?.rawValue
+                onResult(raw?.let { QrParser.parse(it) })
             }
-            destination += width
-        }
-
-        val source = PlanarYUVLuminanceSource(luminance, width, height, 0, 0, width, height, false)
-        val bitmap = BinaryBitmap(HybridBinarizer(source))
-        return try {
-            reader.decodeWithState(bitmap).text
-        } catch (_: Throwable) {
-            null
-        } finally {
-            reader.reset()
-        }
+            .addOnFailureListener { onResult(null) }
+            .addOnCompleteListener { runCatching { scanner.close() } }
     }
 }

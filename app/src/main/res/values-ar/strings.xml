@@ -95,7 +95,7 @@
     <string name="vault_unlock">فتح</string>
     <string name="vault_unlock_failed">فشل الفتح. حاول مرة أخرى.</string>
     <string name="vault_biometric_unavailable">البصمة غير مهيأة على هذا الجهاز</string>
-    <string name="vault_count">%1$d حساب · %2$d خدمة</string>
+    <string name="vault_count">%1$d حسابات · %2$d خدمات</string>
     <string name="vault_secure_badge">حماية الشاشة من التسجيل مفعّلة (FLAG_SECURE)</string>
     <string name="vault_need_email">أدخل حساب البريد أولاً</string>
     <string name="vault_need_service">أدخل خدمة واحدة على الأقل</string>
@@ -105,4 +105,26 @@
 
     <string name="common_ok">حسناً</string>
     <string name="common_cancel">إلغاء</string>
+    <string name="capture_overlay_toggle">الأيقونة العائمة</string>
+    <string name="capture_overlay_side">جهة الأيقونة العائمة</string>
+    <string name="capture_side_right">يمين</string>
+    <string name="capture_side_left">يسار</string>
+    <string name="capture_mode">وضع اللقطة</string>
+    <string name="capture_mode_video">فيديو</string>
+    <string name="capture_mode_image">صورة</string>
+    <string name="capture_take_screenshot">التقط صورة للشاشة</string>
+    <string name="capture_pause">إيقاف مؤقت</string>
+    <string name="capture_resume">متابعة</string>
+    <string name="capture_status_paused">متوقف مؤقتاً</string>
+    <string name="capture_menu_video">فيديو</string>
+    <string name="capture_menu_image">صورة</string>
+    <string name="capture_menu_pause">إيقاف مؤقت</string>
+    <string name="capture_menu_stop">إيقاف</string>
+    <string name="capture_screenshot_saved">تم حفظ الصورة %1$s</string>
+    <string name="qr_scan_from_gallery">مسح صورة</string>
+    <string name="qr_flash_on">تشغيل الفلاش</string>
+    <string name="qr_flash_off">إطفاء الفلاش</string>
+    <string name="qr_history">أحدث عمليات المسح</string>
+    <string name="qr_history_empty">لا يوجد مسح بعد</string>
+    <string name="qr_gallery_error">لا يوجد كود مقروء في هذه الصورة</string>
 </resources>

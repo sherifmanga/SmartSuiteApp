@@ -16,6 +16,9 @@ data class HomeUiState(
 
 data class CaptureUiState(
     val isRecording: Boolean = false,
+    val isPaused: Boolean = false,
+    val overlayEnabled: Boolean = true,
+    val overlayOnLeft: Boolean = false,
     val codec: String? = null,
     val folderLabel: String? = null,
     val overlayGranted: Boolean = false,
@@ -63,5 +66,6 @@ data class QrUiState(
     val cameraGranted: Boolean = false,
     val scanning: Boolean = true,
     val payload: QrPayload? = null,
-    val cameraError: String? = null
+    val cameraError: String? = null,
+    val history: List<String> = emptyList()
 )
