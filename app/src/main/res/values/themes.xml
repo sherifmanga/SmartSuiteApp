@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.SmartSuite" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/ss_background</item>
+        <item name="android:statusBarColor">@color/ss_primary_dark</item>
+        <item name="android:navigationBarColor">@color/ss_background</item>
+    </style>
+</resources>
