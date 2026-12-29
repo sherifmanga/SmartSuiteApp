@@ -102,7 +102,7 @@ fun CaptureScreen(
                     Text(
                         text = stringResource(
                             R.string.capture_codec,
-                            state.codec ?: stringResource(R.string.capture_codec_unknown)
+                            "\u200E" + (state.codec ?: stringResource(R.string.capture_codec_unknown))
                         ),
                         style = MaterialTheme.typography.labelSmall,
                         color = VioletDeep.copy(alpha = 0.8f)

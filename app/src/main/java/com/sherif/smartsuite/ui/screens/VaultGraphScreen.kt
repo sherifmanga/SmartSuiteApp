@@ -234,7 +234,7 @@ private fun VaultGraphCanvas(nodes: List<VaultNode>) {
                     style = Stroke(width = 3f)
                 )
                 val services = nodes[index].services
-                GraphLayout.orbit(position, services.size, ringRadius * 0.42f).forEach { servicePoint ->
+                GraphLayout.orbit(position, services.size, ringRadius * 0.38f).forEach { servicePoint ->
                     drawLine(
                         color = VioletDeep.copy(alpha = 0.22f),
                         start = Offset(position.x, position.y),
@@ -250,7 +250,7 @@ private fun VaultGraphCanvas(nodes: List<VaultNode>) {
         // Service initials
         accountPositions.forEachIndexed { index, position ->
             val services = nodes[index].services
-            GraphLayout.orbit(position, services.size, ringRadius * 0.42f).forEachIndexed { sIndex, servicePoint ->
+            GraphLayout.orbit(position, services.size, ringRadius * 0.38f).forEachIndexed { sIndex, servicePoint ->
                 val label = services[sIndex].take(1)
                 Text(
                     text = label,
@@ -297,11 +297,11 @@ private fun VaultGraphCanvas(nodes: List<VaultNode>) {
                 modifier = Modifier
                     .offset {
                         IntOffset(
-                            (position.x - with(density) { 46.dp.toPx() }).roundToInt(),
-                            (position.y + with(density) { 30.dp.toPx() }).roundToInt()
+                            (position.x - with(density) { 58.dp.toPx() }).roundToInt(),
+                            (position.y + with(density) { 34.dp.toPx() }).roundToInt()
                         )
                     }
-                    .size(width = 92.dp, height = 16.dp)
+                    .size(width = 116.dp, height = 18.dp)
             )
         }
     }

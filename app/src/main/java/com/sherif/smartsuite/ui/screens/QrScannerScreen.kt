@@ -92,9 +92,9 @@ fun QrScannerScreen(
                     .background(Color(0xFF191128)),
                 contentAlignment = Alignment.Center
             ) {
+                ScannerFrameOverlay()
                 if (state.cameraGranted) {
                     CameraPreview(onDetected = onDetected)
-                    ScannerFrameOverlay()
                     Text(
                         text = stringResource(R.string.qr_scanning),
                         style = MaterialTheme.typography.labelLarge,
