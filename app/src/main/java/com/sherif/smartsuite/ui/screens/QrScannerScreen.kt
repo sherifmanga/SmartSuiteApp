@@ -181,10 +181,27 @@ fun QrScannerScreen(
 private fun ScannerFrameOverlay() {
     Box(
         modifier = Modifier
-            .size(220.dp)
+            .size(230.dp)
             .clip(RoundedCornerShape(28.dp))
-            .background(Color.White.copy(alpha = 0.06f))
-    )
+            .background(Color.White.copy(alpha = 0.07f))
+    ) {
+        androidx.compose.foundation.Canvas(modifier = Modifier.fillMaxSize()) {
+            val stroke = 5.dp.toPx()
+            val arm = 44.dp.toPx()
+            val accent = Color(0xFF9FE3C8)
+            val w = size.width
+            val h = size.height
+            // four corner brackets
+            drawLine(accent, androidx.compose.ui.geometry.Offset(0f, 0f), androidx.compose.ui.geometry.Offset(arm, 0f), stroke)
+            drawLine(accent, androidx.compose.ui.geometry.Offset(0f, 0f), androidx.compose.ui.geometry.Offset(0f, arm), stroke)
+            drawLine(accent, androidx.compose.ui.geometry.Offset(w, 0f), androidx.compose.ui.geometry.Offset(w - arm, 0f), stroke)
+            drawLine(accent, androidx.compose.ui.geometry.Offset(w, 0f), androidx.compose.ui.geometry.Offset(w, arm), stroke)
+            drawLine(accent, androidx.compose.ui.geometry.Offset(0f, h), androidx.compose.ui.geometry.Offset(arm, h), stroke)
+            drawLine(accent, androidx.compose.ui.geometry.Offset(0f, h), androidx.compose.ui.geometry.Offset(0f, h - arm), stroke)
+            drawLine(accent, androidx.compose.ui.geometry.Offset(w, h), androidx.compose.ui.geometry.Offset(w - arm, h), stroke)
+            drawLine(accent, androidx.compose.ui.geometry.Offset(w, h), androidx.compose.ui.geometry.Offset(w, h - arm), stroke)
+        }
+    }
 }
 
 @Composable

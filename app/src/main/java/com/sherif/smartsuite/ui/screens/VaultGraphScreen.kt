@@ -282,11 +282,23 @@ private fun VaultGraphCanvas(nodes: List<VaultNode>) {
                     .background(tint),
                 contentAlignment = Alignment.Center
             ) {
-                Text(
-                    text = nodes[index].email.take(2),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = VioletDeep
-                )
+                Canvas(modifier = Modifier.fillMaxSize()) {
+                    val eyeRadius = size.minDimension * 0.07f
+                    val eyeY = size.height * 0.42f
+                    val leftEyeX = size.width * 0.34f
+                    val rightEyeX = size.width * 0.66f
+                    drawCircle(VioletDeep, eyeRadius, Offset(leftEyeX, eyeY))
+                    drawCircle(VioletDeep, eyeRadius, Offset(rightEyeX, eyeY))
+                    drawArc(
+                        color = VioletDeep,
+                        startAngle = 20f,
+                        sweepAngle = 140f,
+                        useCenter = false,
+                        topLeft = Offset(size.width * 0.32f, size.height * 0.50f),
+                        size = androidx.compose.ui.geometry.Size(size.width * 0.36f, size.height * 0.26f),
+                        style = Stroke(width = size.minDimension * 0.05f)
+                    )
+                }
             }
             Text(
                 text = nodes[index].email,
