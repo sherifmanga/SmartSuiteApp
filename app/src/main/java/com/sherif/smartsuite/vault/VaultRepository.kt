@@ -13,6 +13,9 @@ class VaultRepository(private val context: Context) {
     private val passphrase: ByteArray by lazy { VaultKeyStore.passphrase(context) }
 
     private val database: VaultDatabase by lazy {
+        // SQLCipher native libraries are loaded where the encrypted database is first used,
+        // so nothing else in the app depends on them.
+        SQLiteDatabase.loadLibs(context)
         val factory = SupportFactory(
             SQLiteDatabase.getBytes(passphrase.map { it.toInt().toChar() }.toCharArray())
         )
