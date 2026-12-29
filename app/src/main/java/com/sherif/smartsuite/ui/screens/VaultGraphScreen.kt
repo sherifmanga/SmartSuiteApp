@@ -18,10 +18,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Lock
-import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -45,6 +41,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
@@ -115,7 +112,7 @@ fun VaultGraphScreen(
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Icon(
-                            Icons.Rounded.Lock,
+                            painterResource(R.drawable.ic_lock),
                             contentDescription = null,
                             tint = VioletDeep,
                             modifier = Modifier.size(34.dp)
@@ -146,13 +143,13 @@ fun VaultGraphScreen(
                     value = state.search,
                     onValueChange = onSearch,
                     singleLine = true,
-                    leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
+                    leadingIcon = { Icon(painterResource(R.drawable.ic_search), contentDescription = null) },
                     placeholder = { Text(stringResource(R.string.vault_search)) },
                     modifier = Modifier.weight(1f)
                 )
                 Spacer(Modifier.size(8.dp))
                 Button(onClick = { showAdd = true }) {
-                    Icon(Icons.Rounded.Add, contentDescription = null)
+                    Icon(painterResource(R.drawable.ic_add), contentDescription = null)
                 }
             }
 

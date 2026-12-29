@@ -1,28 +1,23 @@
 package com.sherif.smartsuite.ui
 
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AccountTree
-import androidx.compose.material.icons.rounded.Home
-import androidx.compose.material.icons.rounded.QrCodeScanner
-import androidx.compose.material.icons.rounded.Videocam
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.sherif.smartsuite.R
 
-data class SuiteTab(val labelRes: Int, val icon: ImageVector)
+data class SuiteTab(val labelRes: Int, val iconRes: Int)
 
 val suiteTabs = listOf(
-    SuiteTab(R.string.nav_home, Icons.Rounded.Home),
-    SuiteTab(R.string.nav_capture, Icons.Rounded.Videocam),
-    SuiteTab(R.string.nav_qr, Icons.Rounded.QrCodeScanner),
-    SuiteTab(R.string.nav_vault, Icons.Rounded.AccountTree)
+    SuiteTab(R.string.nav_home, painterResource(R.drawable.ic_home)),
+    SuiteTab(R.string.nav_capture, painterResource(R.drawable.ic_video)),
+    SuiteTab(R.string.nav_qr, painterResource(R.drawable.ic_qr)),
+    SuiteTab(R.string.nav_vault, painterResource(R.drawable.ic_graph))
 )
 
 @Composable
@@ -38,7 +33,7 @@ fun SuiteScaffold(
                     NavigationBarItem(
                         selected = selected == index,
                         onClick = { onTabSelected(index) },
-                        icon = { Icon(tab.icon, contentDescription = stringResource(tab.labelRes)) },
+                        icon = { Icon(painterResource(tab.iconRes), contentDescription = stringResource(tab.labelRes)) },
                         label = { Text(stringResource(tab.labelRes)) }
                     )
                 }

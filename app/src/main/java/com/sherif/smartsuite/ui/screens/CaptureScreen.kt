@@ -14,12 +14,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.FiberManualRecord
-import androidx.compose.material.icons.rounded.Folder
-import androidx.compose.material.icons.rounded.Layers
-import androidx.compose.material.icons.rounded.Notifications
-import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -34,6 +28,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.sherif.smartsuite.R
@@ -84,7 +79,7 @@ fun CaptureScreen(
                 Column(modifier = Modifier.padding(18.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
-                            imageVector = if (state.isRecording) Icons.Rounded.FiberManualRecord else Icons.Rounded.Layers,
+                            painter = if (state.isRecording) painterResource(R.drawable.ic_record) else painterResource(R.drawable.ic_layers),
                             contentDescription = null,
                             tint = VioletDeep,
                             modifier = Modifier.size(22.dp)
@@ -114,13 +109,13 @@ fun CaptureScreen(
                             colors = ButtonDefaults.buttonColors(containerColor = VioletDeep),
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            Icon(Icons.Rounded.Stop, contentDescription = null)
+                            Icon(painterResource(R.drawable.ic_stop), contentDescription = null)
                             Spacer(Modifier.size(8.dp))
                             Text(stringResource(R.string.capture_stop))
                         }
                     } else {
                         Button(onClick = onStart, modifier = Modifier.fillMaxWidth()) {
-                            Icon(Icons.Rounded.FiberManualRecord, contentDescription = null)
+                            Icon(painterResource(R.drawable.ic_record), contentDescription = null)
                             Spacer(Modifier.size(8.dp))
                             Text(stringResource(R.string.capture_start))
                         }
@@ -153,7 +148,7 @@ fun CaptureScreen(
             Spacer(Modifier.height(16.dp))
 
             SettingRow(
-                icon = Icons.Rounded.Folder,
+                iconRes = R.drawable.ic_folder,
                 title = stringResource(R.string.capture_folder_title),
                 body = state.folderLabel ?: stringResource(R.string.capture_folder_app),
                 actionLabel = stringResource(R.string.capture_folder_pick),
@@ -161,7 +156,7 @@ fun CaptureScreen(
             )
             Spacer(Modifier.height(10.dp))
             SettingRow(
-                icon = Icons.Rounded.Layers,
+                iconRes = R.drawable.ic_layers,
                 title = stringResource(R.string.capture_overlay_title),
                 body = stringResource(
                     if (state.overlayGranted) R.string.capture_overlay_body else R.string.capture_overlay_denied
@@ -172,7 +167,7 @@ fun CaptureScreen(
             if (!state.notificationsGranted) {
                 Spacer(Modifier.height(10.dp))
                 SettingRow(
-                    icon = Icons.Rounded.Notifications,
+                    iconRes = R.drawable.ic_bell,
                     title = stringResource(R.string.capture_notification_title),
                     body = stringResource(R.string.capture_notification_denied),
                     actionLabel = stringResource(R.string.capture_overlay_grant),
@@ -207,7 +202,7 @@ fun CaptureScreen(
 
 @Composable
 private fun SettingRow(
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    iconRes: Int,
     title: String,
     body: String,
     actionLabel: String?,
@@ -224,7 +219,7 @@ private fun SettingRow(
                 .clip(CircleShape)
                 .background(MaterialTheme.colorScheme.surface)
                 .padding(8.dp)) {
-                Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                Icon(painterResource(iconRes), contentDescription = null, tint = MaterialTheme.colorScheme.primary)
             }
             Spacer(Modifier.size(12.dp))
             Column(modifier = Modifier.weight(1f)) {

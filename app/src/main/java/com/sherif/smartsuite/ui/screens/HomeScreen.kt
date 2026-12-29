@@ -14,11 +14,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AccountTree
-import androidx.compose.material.icons.rounded.QrCodeScanner
-import androidx.compose.material.icons.rounded.Translate
-import androidx.compose.material.icons.rounded.Videocam
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -30,7 +25,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -80,7 +75,7 @@ fun HomeScreen(
                     )
                 }
                 TextButton(onClick = onToggleLanguage) {
-                    Icon(Icons.Rounded.Translate, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Icon(painterResource(R.drawable.ic_translate), contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.size(6.dp))
                     Text(stringResource(R.string.home_language))
                 }
@@ -116,7 +111,7 @@ fun HomeScreen(
             BentoTile(
                 title = stringResource(R.string.home_card_capture_title),
                 body = stringResource(R.string.home_card_capture_body),
-                icon = Icons.Rounded.Videocam,
+                iconRes = R.drawable.ic_video,
                 tint = Peach,
                 onClick = onOpenCapture,
                 modifier = Modifier.fillMaxWidth()
@@ -126,7 +121,7 @@ fun HomeScreen(
                 BentoTile(
                     title = stringResource(R.string.home_card_qr_title),
                     body = stringResource(R.string.home_card_qr_body),
-                    icon = Icons.Rounded.QrCodeScanner,
+                    iconRes = R.drawable.ic_qr,
                     tint = Mint,
                     onClick = onOpenQr,
                     modifier = Modifier.weight(1f)
@@ -134,7 +129,7 @@ fun HomeScreen(
                 BentoTile(
                     title = stringResource(R.string.home_card_vault_title),
                     body = stringResource(R.string.home_card_vault_body),
-                    icon = Icons.Rounded.AccountTree,
+                    iconRes = R.drawable.ic_graph,
                     tint = Lilac,
                     onClick = onOpenVault,
                     modifier = Modifier.weight(1f)
@@ -189,7 +184,7 @@ private fun StatChip(value: String, label: String, tint: androidx.compose.ui.gra
 private fun BentoTile(
     title: String,
     body: String,
-    icon: ImageVector,
+    iconRes: Int,
     tint: androidx.compose.ui.graphics.Color,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
@@ -208,7 +203,7 @@ private fun BentoTile(
                     .background(VioletDeep.copy(alpha = 0.08f)),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(icon, contentDescription = null, tint = VioletDeep)
+                Icon(painterResource(iconRes), contentDescription = null, tint = VioletDeep)
             }
             Spacer(Modifier.height(10.dp))
             Text(text = title, style = MaterialTheme.typography.titleMedium, color = VioletDeep)
@@ -229,7 +224,7 @@ fun RecordingRow(item: RecordingItem, onOpen: () -> Unit) {
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(Icons.Rounded.Videocam, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+            Icon(painterResource(R.drawable.ic_video), contentDescription = null, tint = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.size(10.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(text = item.name, style = MaterialTheme.typography.titleMedium)

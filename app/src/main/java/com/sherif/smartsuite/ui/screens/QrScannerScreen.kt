@@ -17,11 +17,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.CameraAlt
-import androidx.compose.material.icons.rounded.Link
-import androidx.compose.material.icons.rounded.Lock
-import androidx.compose.material.icons.rounded.Wifi
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -41,6 +36,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
@@ -109,7 +105,7 @@ fun QrScannerScreen(
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Icon(
-                            imageVector = Icons.Rounded.CameraAlt,
+                            imageVector = painterResource(R.drawable.ic_camera),
                             contentDescription = null,
                             tint = Mint,
                             modifier = Modifier.size(36.dp)
@@ -216,11 +212,11 @@ private fun PayloadSheet(payload: QrPayload, onOpenLink: (String) -> Unit, onRes
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(
-                imageVector = when (payload) {
-                    is QrPayload.Link -> Icons.Rounded.Link
-                    is QrPayload.Wifi -> Icons.Rounded.Wifi
-                    is QrPayload.Otp -> Icons.Rounded.Lock
-                    is QrPayload.Text -> Icons.Rounded.Link
+                painter = when (payload) {
+                    is QrPayload.Link -> painterResource(R.drawable.ic_link)
+                    is QrPayload.Wifi -> painterResource(R.drawable.ic_wifi)
+                    is QrPayload.Otp -> painterResource(R.drawable.ic_lock)
+                    is QrPayload.Text -> painterResource(R.drawable.ic_link)
                 },
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary
