@@ -100,6 +100,58 @@ class ScreenPreviewTest {
     }
 
     @Test
+    fun captureRecordingScreen() = capture("capture_recording_ar") {
+        CaptureScreen(
+            state = CaptureUiState(
+                isRecording = true,
+                isPaused = false,
+                codec = "H.265 (HEVC)",
+                folderLabel = "Documents",
+                overlayGranted = true,
+                notificationsGranted = true,
+                recordings = recordings
+            ),
+            onStart = {},
+            onStop = {},
+            onPause = {},
+            onScreenshot = {},
+            onPickFolder = {},
+            onGrantOverlay = {},
+            onToggleOverlay = {},
+            onSelectSide = {},
+            onGrantNotifications = {},
+            onShare = {},
+            onTabSelected = {}
+        )
+    }
+
+    @Test
+    fun capturePausedScreen() = capture("capture_paused_ar") {
+        CaptureScreen(
+            state = CaptureUiState(
+                isRecording = true,
+                isPaused = true,
+                codec = "H.265 (HEVC)",
+                folderLabel = "Documents",
+                overlayGranted = true,
+                notificationsGranted = true,
+                recordings = recordings
+            ),
+            onStart = {},
+            onStop = {},
+            onPause = {},
+            onScreenshot = {},
+            onPickFolder = {},
+            onGrantOverlay = {},
+            onToggleOverlay = {},
+            onSelectSide = {},
+            onGrantNotifications = {},
+            onShare = {},
+            onTabSelected = {}
+        )
+    }
+
+    @Test
     fun qrScannerScreen() = capture("qr_scanner_ar") {
         QrScannerScreen(
             state = QrUiState(
