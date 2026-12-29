@@ -30,6 +30,10 @@ class QrAnalyzer(private val onDetected: (QrPayload) -> Unit) : ImageAnalysis.An
         )
     }
 
+    fun close() {
+        reader.reset()
+    }
+
     override fun analyze(image: ImageProxy) {
         try {
             val text = decode(image)

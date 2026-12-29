@@ -109,13 +109,13 @@ fun CaptureScreen(
                             colors = ButtonDefaults.buttonColors(containerColor = VioletDeep),
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            Icon(painterResource(R.drawable.ic_stop), contentDescription = null)
+                            Icon(painter = painterResource(R.drawable.ic_stop), contentDescription = null)
                             Spacer(Modifier.size(8.dp))
                             Text(stringResource(R.string.capture_stop))
                         }
                     } else {
                         Button(onClick = onStart, modifier = Modifier.fillMaxWidth()) {
-                            Icon(painterResource(R.drawable.ic_record), contentDescription = null)
+                            Icon(painter = painterResource(R.drawable.ic_record), contentDescription = null)
                             Spacer(Modifier.size(8.dp))
                             Text(stringResource(R.string.capture_start))
                         }
@@ -219,7 +219,7 @@ private fun SettingRow(
                 .clip(CircleShape)
                 .background(MaterialTheme.colorScheme.surface)
                 .padding(8.dp)) {
-                Icon(painterResource(iconRes), contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                Icon(painter = painterResource(iconRes), contentDescription = null, tint = MaterialTheme.colorScheme.primary)
             }
             Spacer(Modifier.size(12.dp))
             Column(modifier = Modifier.weight(1f)) {

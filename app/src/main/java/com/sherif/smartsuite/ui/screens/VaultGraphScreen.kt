@@ -143,13 +143,13 @@ fun VaultGraphScreen(
                     value = state.search,
                     onValueChange = onSearch,
                     singleLine = true,
-                    leadingIcon = { Icon(painterResource(R.drawable.ic_search), contentDescription = null) },
+                    leadingIcon = { Icon(painter = painterResource(R.drawable.ic_search), contentDescription = null) },
                     placeholder = { Text(stringResource(R.string.vault_search)) },
                     modifier = Modifier.weight(1f)
                 )
                 Spacer(Modifier.size(8.dp))
                 Button(onClick = { showAdd = true }) {
-                    Icon(painterResource(R.drawable.ic_add), contentDescription = null)
+                    Icon(painter = painterResource(R.drawable.ic_add), contentDescription = null)
                 }
             }
 

@@ -14,10 +14,10 @@ import com.sherif.smartsuite.R
 data class SuiteTab(val labelRes: Int, val iconRes: Int)
 
 val suiteTabs = listOf(
-    SuiteTab(R.string.nav_home, painterResource(R.drawable.ic_home)),
-    SuiteTab(R.string.nav_capture, painterResource(R.drawable.ic_video)),
-    SuiteTab(R.string.nav_qr, painterResource(R.drawable.ic_qr)),
-    SuiteTab(R.string.nav_vault, painterResource(R.drawable.ic_graph))
+    SuiteTab(R.string.nav_home, R.drawable.ic_home),
+    SuiteTab(R.string.nav_capture, R.drawable.ic_video),
+    SuiteTab(R.string.nav_qr, R.drawable.ic_qr),
+    SuiteTab(R.string.nav_vault, R.drawable.ic_graph)
 )
 
 @Composable
@@ -33,7 +33,7 @@ fun SuiteScaffold(
                     NavigationBarItem(
                         selected = selected == index,
                         onClick = { onTabSelected(index) },
-                        icon = { Icon(painterResource(tab.iconRes), contentDescription = stringResource(tab.labelRes)) },
+                        icon = { Icon(painter = painterResource(tab.iconRes), contentDescription = stringResource(tab.labelRes)) },
                         label = { Text(stringResource(tab.labelRes)) }
                     )
                 }

@@ -75,7 +75,7 @@ fun HomeScreen(
                     )
                 }
                 TextButton(onClick = onToggleLanguage) {
-                    Icon(painterResource(R.drawable.ic_translate), contentDescription = null, modifier = Modifier.size(18.dp))
+                    Icon(painter = painterResource(R.drawable.ic_translate), contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.size(6.dp))
                     Text(stringResource(R.string.home_language))
                 }
@@ -203,7 +203,7 @@ private fun BentoTile(
                     .background(VioletDeep.copy(alpha = 0.08f)),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(painterResource(iconRes), contentDescription = null, tint = VioletDeep)
+                Icon(painter = painterResource(iconRes), contentDescription = null, tint = VioletDeep)
             }
             Spacer(Modifier.height(10.dp))
             Text(text = title, style = MaterialTheme.typography.titleMedium, color = VioletDeep)
@@ -224,7 +224,7 @@ fun RecordingRow(item: RecordingItem, onOpen: () -> Unit) {
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(painterResource(R.drawable.ic_video), contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+            Icon(painter = painterResource(R.drawable.ic_video), contentDescription = null, tint = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.size(10.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(text = item.name, style = MaterialTheme.typography.titleMedium)

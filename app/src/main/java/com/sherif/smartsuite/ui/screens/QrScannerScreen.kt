@@ -105,7 +105,7 @@ fun QrScannerScreen(
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Icon(
-                            imageVector = painterResource(R.drawable.ic_camera),
+                            painter = painterResource(R.drawable.ic_camera),
                             contentDescription = null,
                             tint = Mint,
                             modifier = Modifier.size(36.dp)
