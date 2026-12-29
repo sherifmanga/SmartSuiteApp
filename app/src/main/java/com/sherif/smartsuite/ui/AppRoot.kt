@@ -33,7 +33,9 @@ import com.sherif.smartsuite.ui.screens.HomeScreen
 import com.sherif.smartsuite.ui.screens.QrScannerScreen
 import com.sherif.smartsuite.ui.screens.VaultGraphScreen
 import com.sherif.smartsuite.vault.BiometricGate
+import com.sherif.smartsuite.qr.ScanHistory
 import com.sherif.smartsuite.vault.VaultRepository
+import com.sherif.smartsuite.vault.VaultSearch
 import kotlinx.coroutines.launch
 
 @Composable
@@ -227,7 +229,7 @@ fun AppRoot(onToggleLanguage: () -> Unit) {
             onGrantCamera = { cameraPermission.launch(android.Manifest.permission.CAMERA) },
             onDetected = { payload ->
                 qrPayload = payload
-                qrHistory = (listOf(payload.raw) + qrHistory).take(5)
+                qrHistory = ScanHistory.record(qrHistory, payload.raw)
             },
             onRescan = { qrPayload = null },
             onOpenLink = { url ->
@@ -237,7 +239,7 @@ fun AppRoot(onToggleLanguage: () -> Unit) {
         )
 
         else -> VaultGraphScreen(
-            state = vault.copy(nodes = filterNodes(vault.nodes, vault.search)),
+            state = vault.copy(nodes = VaultSearch.filter(vault.nodes, vault.search)),
             onUnlock = { unlockVault() },
             onSearch = { query -> vault = vault.copy(search = query) },
             onAdd = { email, services ->
@@ -251,14 +253,6 @@ fun AppRoot(onToggleLanguage: () -> Unit) {
     }
 }
 
-private fun filterNodes(nodes: List<VaultNode>, query: String): List<VaultNode> {
-    val needle = query.trim()
-    if (needle.isEmpty()) return nodes
-    return nodes.filter { node ->
-        node.email.contains(needle, ignoreCase = true) ||
-            node.services.any { it.contains(needle, ignoreCase = true) }
-    }
-}
 
 private tailrec fun Context.findFragmentActivity(): FragmentActivity? = when (this) {
     is FragmentActivity -> this
