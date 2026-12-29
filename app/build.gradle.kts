@@ -24,6 +24,12 @@ android {
     }
 
     buildTypes {
+        debug {
+            // The delivered test build is minified so it can be shared as a Drive link.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
         release {
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
