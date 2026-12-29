@@ -3,6 +3,7 @@ package com.sherif.smartsuite.capture
 import android.content.Context
 import com.sherif.smartsuite.ui.RecordingItem
 import org.json.JSONArray
+import java.util.Locale
 import org.json.JSONObject
 
 object RecordingsStore {
@@ -47,8 +48,8 @@ object RecordingsStore {
         // LTR isolation keeps "18.4 MB" in that order inside an Arabic paragraph.
         val lrm = "\u2066"
         return when {
-            bytes >= 1024L * 1024L -> lrm + String.format("%.1f MB", bytes / (1024.0 * 1024.0)) + "\u2069"
-            bytes >= 1024L -> lrm + String.format("%.0f KB", bytes / 1024.0) + "\u2069"
+            bytes >= 1024L * 1024L -> lrm + String.format(Locale.US, "%.1f MB", bytes / (1024.0 * 1024.0)) + "\u2069"
+            bytes >= 1024L -> lrm + String.format(Locale.US, "%.0f KB", bytes / 1024.0) + "\u2069"
             else -> lrm + "$bytes B" + "\u2069"
         }
     }
