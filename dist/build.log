@@ -25,18 +25,18 @@ Debuggable builds are no longer name minified and all code optimizations and obf
 > Task :app:mapDebugSourceSetPaths
 > Task :app:generateDebugResources
 > Task :app:packageDebugResources
-> Task :app:mergeDebugResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
+> Task :app:mergeDebugResources
 > Task :app:parseDebugLocalResources
 > Task :app:processDebugMainManifest
 > Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
 > Task :app:javaPreCompileDebug
 > Task :app:mergeDebugShaders
 > Task :app:compileDebugShaders NO-SOURCE
 > Task :app:generateDebugAssets UP-TO-DATE
 > Task :app:mergeDebugAssets
-> Task :app:processDebugManifestForPackage
 > Task :app:compressDebugAssets
 > Task :app:processDebugResources
 > Task :app:checkDebugDuplicateClasses
@@ -45,8 +45,8 @@ Debuggable builds are no longer name minified and all code optimizations and obf
 > Task :app:mergeDebugStartupProfile
 > Task :app:processApplicationManifestDebugForBundle
 > Task :app:mergeDebugJniLibFolders
-> Task :app:mergeDebugNativeLibs
 > Task :app:bundleDebugResources
+> Task :app:mergeDebugNativeLibs
 > Task :app:validateSigningDebug
 > Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
@@ -56,13 +56,13 @@ Debuggable builds are no longer name minified and all code optimizations and obf
 > Task :app:generateDebugUnitTestConfig
 
 > Task :app:stripDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libbarhopper_v3.so, libimage_processing_util_jni.so, libsqlcipher.so.
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libbarhopper_v3.so, libdatastore_shared_counter.so, libimage_processing_util_jni.so, libsqlcipher.so.
 
 > Task :app:kspDebugKotlin
 
 > Task :app:compileDebugKotlin
-w: file:///home/runner/work/SmartSuiteApp/SmartSuiteApp/app/src/main/java/com/sherif/smartsuite/capture/ScreenCaptureService.kt:324:9 'fun stopForeground(p0: Boolean): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/SmartSuiteApp/SmartSuiteApp/app/src/main/java/com/sherif/smartsuite/ui/screens/VaultGraphScreen.kt:226:21 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/SmartSuiteApp/SmartSuiteApp/app/src/main/java/com/sherif/smartsuite/capture/ScreenCaptureService.kt:291:9 'fun stopForeground(p0: Boolean): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/SmartSuiteApp/SmartSuiteApp/app/src/main/java/com/sherif/smartsuite/ui/screens/VaultGraphScreen.kt:342:21 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
 
 > Task :app:compileDebugJavaWithJavac
 > Task :app:mergeDebugGeneratedProguardFiles
@@ -82,5 +82,5 @@ w: file:///home/runner/work/SmartSuiteApp/SmartSuiteApp/app/src/main/java/com/sh
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
 
-BUILD SUCCESSFUL in 2m 45s
+BUILD SUCCESSFUL in 3m 45s
 49 actionable tasks: 49 executed

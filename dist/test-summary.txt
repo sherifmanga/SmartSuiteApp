@@ -2,17 +2,37 @@ PASS com.sherif.smartsuite.CapturePrefsTest.floating button switch and side surv
 PASS com.sherif.smartsuite.CapturePrefsTest.no folder means app storage
 PASS com.sherif.smartsuite.CapturePrefsTest.saving folder keeps the picked uri and a readable label
 PASS com.sherif.smartsuite.CapturePrefsTest.floating button is on by default and sits on the right
+PASS com.sherif.smartsuite.DiagnosticRedactionTest.vaultSnapshotReplacesEveryFieldWithRedactedMarker
+PASS com.sherif.smartsuite.DiagnosticRedactionTest.ringBufferStaysUnderTwoMegabytes
+PASS com.sherif.smartsuite.DiagnosticRedactionTest.loggerMasksSecretLookingValues
+PASS com.sherif.smartsuite.DiagnosticRedactionTest.guardedRecordsTheFailureInsteadOfSwallowingIt
+PASS com.sherif.smartsuite.DiagnosticRedactionTest.outsideVaultKeepsReadableFieldsButStillMasksCredentials
+PASS com.sherif.smartsuite.FreezeEnginePolicyTest.accessibilityRouteOnlyDrivesTheSettingsPackage
+PASS com.sherif.smartsuite.FreezeEnginePolicyTest.systemAppNeedsTheExplicitWarningBeforeFreezing
+PASS com.sherif.smartsuite.FreezeEnginePolicyTest.shizukuRouteUsesForceStopAndBackgroundAppOps
+PASS com.sherif.smartsuite.FreezeEnginePolicyTest.shizukuEngineRefusesAProtectedPackage
+PASS com.sherif.smartsuite.FreezeEnginePolicyTest.accessibilityEngineReportsFailureWhenSettingsShowsNoForceStop
+PASS com.sherif.smartsuite.FreezeEnginePolicyTest.ordinaryAppIsAllowed
+PASS com.sherif.smartsuite.FreezeEnginePolicyTest.protectedPackagesCanNeverBeFrozen
+PASS com.sherif.smartsuite.FreezeEnginePolicyTest.userWhitelistProtectsAnOrdinaryApp
 PASS com.sherif.smartsuite.GraphLayoutTest.empty graph has no nodes
 PASS com.sherif.smartsuite.GraphLayoutTest.control point of identical nodes does not divide by zero
 PASS com.sherif.smartsuite.GraphLayoutTest.ring nodes sit on the requested radius
 PASS com.sherif.smartsuite.GraphLayoutTest.ring nodes are distinct
 PASS com.sherif.smartsuite.GraphLayoutTest.control point bends away from the straight line
+PASS com.sherif.smartsuite.HomeCountersDataStoreTest.countersSurviveViewModelRecreation
+PASS com.sherif.smartsuite.HomeCountersDataStoreTest.negativeCountsAreClampedToZero
 PASS com.sherif.smartsuite.QrParserTest.otpauth payload reads issuer and account
 PASS com.sherif.smartsuite.QrParserTest.wifi payload exposes ssid and security
 PASS com.sherif.smartsuite.QrParserTest.https link is a link payload
 PASS com.sherif.smartsuite.QrParserTest.parser is case insensitive about the scheme
 PASS com.sherif.smartsuite.QrParserTest.wifi payload without security falls back to nopass
 PASS com.sherif.smartsuite.QrParserTest.plain text stays text
+PASS com.sherif.smartsuite.RecordingsStoreMediaTest.mime type follows the extension
+PASS com.sherif.smartsuite.RecordingsStoreMediaTest.rename keeps the row and the media type
+PASS com.sherif.smartsuite.RecordingsStoreMediaTest.rename to an empty name is refused
+PASS com.sherif.smartsuite.RecordingsStoreMediaTest.mp4 and png are both listed newest first
+PASS com.sherif.smartsuite.RecordingsStoreMediaTest.delete removes only the requested row
 PASS com.sherif.smartsuite.RecordingsStoreTest.bytes keep their order
 PASS com.sherif.smartsuite.RecordingsStoreTest.kilobytes keep their order
 PASS com.sherif.smartsuite.RecordingsStoreTest.megabytes are isolated left to right
@@ -21,15 +41,31 @@ PASS com.sherif.smartsuite.ScanHistoryTest.newest entry goes first
 PASS com.sherif.smartsuite.ScanHistoryTest.blank entries are ignored
 PASS com.sherif.smartsuite.ScanHistoryTest.history is capped at the limit
 PASS com.sherif.smartsuite.ScanHistoryTest.duplicate entry is moved to the top instead of repeated
+PASS com.sherif.smartsuite.ScreenPreviewTest.vaultServiceDetailsScreen
 PASS com.sherif.smartsuite.ScreenPreviewTest.capturePausedScreen
 PASS com.sherif.smartsuite.ScreenPreviewTest.captureRecordingScreen
 PASS com.sherif.smartsuite.ScreenPreviewTest.vaultLockedScreen
 PASS com.sherif.smartsuite.ScreenPreviewTest.qrScannerScreen
 PASS com.sherif.smartsuite.ScreenPreviewTest.vaultGraphScreen
+PASS com.sherif.smartsuite.ScreenPreviewTest.vaultEmailDetailsScreen
 PASS com.sherif.smartsuite.ScreenPreviewTest.homeScreen
+PASS com.sherif.smartsuite.ScreenPreviewTest.vaultAddServiceScreen
 PASS com.sherif.smartsuite.ScreenPreviewTest.captureScreen
+PASS com.sherif.smartsuite.SecureClipboardTest.clears only when the clipboard still holds the copied value
+PASS com.sherif.smartsuite.SecureClipboardTest.clear delay is thirty seconds
+PASS com.sherif.smartsuite.VaultBackupTest.encrypted backup round trips with the right password
+PASS com.sherif.smartsuite.VaultBackupTest.ciphertext does not contain the plain secret
+PASS com.sherif.smartsuite.VaultBackupTest.wrong password does not decrypt
+PASS com.sherif.smartsuite.VaultFlagSecureTest.flagSecureIsOnForTheVaultAndClearedWhenLeaving
+PASS com.sherif.smartsuite.VaultLockTest.no background timestamp means no lock
+PASS com.sherif.smartsuite.VaultLockTest.locks at exactly sixty seconds
+PASS com.sherif.smartsuite.VaultLockTest.still unlocked before the timeout
+PASS com.sherif.smartsuite.VaultRelationsTest.deleting a service cascades to its custom fields
+PASS com.sherif.smartsuite.VaultRelationsTest.one email reads back with many services and their custom fields
+PASS com.sherif.smartsuite.VaultRelationsTest.deleting an email cascades to its services and their fields
 PASS com.sherif.smartsuite.VaultSearchTest.query matches the account email
 PASS com.sherif.smartsuite.VaultSearchTest.blank query returns everything
 PASS com.sherif.smartsuite.VaultSearchTest.unmatched query returns nothing
-PASS com.sherif.smartsuite.VaultSearchTest.query matches a service name regardless of case
-TOTAL tests=34 failures=0 errors=0 skipped=0
+PASS com.sherif.smartsuite.VaultSearchTest.query matches a service name and keeps only that service
+PASS com.sherif.smartsuite.VaultSearchTest.query matches service notes
+TOTAL tests=70 failures=0 errors=0 skipped=0
