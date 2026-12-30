@@ -1,11 +1,11 @@
-total 1324
--rw-r--r-- 1 runner runner 149806 Dec 30 05:26 capture_ar.png
--rw-r--r-- 1 runner runner 166185 Dec 30 05:26 capture_paused_ar.png
--rw-r--r-- 1 runner runner 168153 Dec 30 05:26 capture_recording_ar.png
--rw-r--r-- 1 runner runner 185850 Dec 30 05:26 home_ar.png
--rw-r--r-- 1 runner runner 118880 Dec 30 05:26 qr_scanner_ar.png
--rw-r--r-- 1 runner runner 142600 Dec 30 05:26 vault_add_service_ar.png
--rw-r--r-- 1 runner runner  63220 Dec 30 05:26 vault_email_details_ar.png
--rw-r--r-- 1 runner runner 178545 Dec 30 05:26 vault_graph_ar.png
--rw-r--r-- 1 runner runner  95640 Dec 30 05:26 vault_locked_ar.png
--rw-r--r-- 1 runner runner  64465 Dec 30 05:26 vault_service_details_ar.png
+total 1320
+-rw-r--r-- 1 runner runner 149806 Dec 30 05:35 capture_ar.png
+-rw-r--r-- 1 runner runner 166185 Dec 30 05:35 capture_paused_ar.png
+-rw-r--r-- 1 runner runner 168153 Dec 30 05:35 capture_recording_ar.png
+-rw-r--r-- 1 runner runner 185850 Dec 30 05:35 home_ar.png
+-rw-r--r-- 1 runner runner 118766 Dec 30 05:35 qr_scanner_ar.png
+-rw-r--r-- 1 runner runner 142600 Dec 30 05:35 vault_add_service_ar.png
+-rw-r--r-- 1 runner runner  63579 Dec 30 05:35 vault_email_details_ar.png
+-rw-r--r-- 1 runner runner 179228 Dec 30 05:35 vault_graph_ar.png
+-rw-r--r-- 1 runner runner  95640 Dec 30 05:35 vault_locked_ar.png
+-rw-r--r-- 1 runner runner  64465 Dec 30 05:35 vault_service_details_ar.png
