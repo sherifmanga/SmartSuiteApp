@@ -21,31 +21,15 @@ PASS com.sherif.smartsuite.ScanHistoryTest.newest entry goes first
 PASS com.sherif.smartsuite.ScanHistoryTest.blank entries are ignored
 PASS com.sherif.smartsuite.ScanHistoryTest.history is capped at the limit
 PASS com.sherif.smartsuite.ScanHistoryTest.duplicate entry is moved to the top instead of repeated
-PASS com.sherif.smartsuite.ScreenPreviewTest.vaultServiceDetailsScreen
 PASS com.sherif.smartsuite.ScreenPreviewTest.capturePausedScreen
 PASS com.sherif.smartsuite.ScreenPreviewTest.captureRecordingScreen
 PASS com.sherif.smartsuite.ScreenPreviewTest.vaultLockedScreen
 PASS com.sherif.smartsuite.ScreenPreviewTest.qrScannerScreen
 PASS com.sherif.smartsuite.ScreenPreviewTest.vaultGraphScreen
-PASS com.sherif.smartsuite.ScreenPreviewTest.vaultEmailDetailsScreen
 PASS com.sherif.smartsuite.ScreenPreviewTest.homeScreen
-PASS com.sherif.smartsuite.ScreenPreviewTest.vaultAddServiceScreen
 PASS com.sherif.smartsuite.ScreenPreviewTest.captureScreen
-PASS com.sherif.smartsuite.SecureClipboardTest.clears only when the clipboard still holds the copied value
-PASS com.sherif.smartsuite.SecureClipboardTest.clear delay is thirty seconds
-PASS com.sherif.smartsuite.VaultBackupTest.encrypted backup round trips with the right password
-PASS com.sherif.smartsuite.VaultBackupTest.ciphertext does not contain the plain secret
-PASS com.sherif.smartsuite.VaultBackupTest.wrong password does not decrypt
-PASS com.sherif.smartsuite.VaultFlagSecureTest.flagSecureIsOnForTheVaultAndClearedWhenLeaving
-PASS com.sherif.smartsuite.VaultLockTest.no background timestamp means no lock
-PASS com.sherif.smartsuite.VaultLockTest.locks at exactly sixty seconds
-PASS com.sherif.smartsuite.VaultLockTest.still unlocked before the timeout
-PASS com.sherif.smartsuite.VaultRelationsTest.deleting a service cascades to its custom fields
-PASS com.sherif.smartsuite.VaultRelationsTest.one email reads back with many services and their custom fields
-PASS com.sherif.smartsuite.VaultRelationsTest.deleting an email cascades to its services and their fields
 PASS com.sherif.smartsuite.VaultSearchTest.query matches the account email
 PASS com.sherif.smartsuite.VaultSearchTest.blank query returns everything
 PASS com.sherif.smartsuite.VaultSearchTest.unmatched query returns nothing
-PASS com.sherif.smartsuite.VaultSearchTest.query matches a service name and keeps only that service
-PASS com.sherif.smartsuite.VaultSearchTest.query matches service notes
-TOTAL tests=50 failures=0 errors=0 skipped=0
+PASS com.sherif.smartsuite.VaultSearchTest.query matches a service name regardless of case
+TOTAL tests=34 failures=0 errors=0 skipped=0
