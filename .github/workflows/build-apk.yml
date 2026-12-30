@@ -24,10 +24,25 @@ jobs:
       - name: Build and test
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug testDebugUnitTest --stacktrace
+          set -o pipefail
+          ./gradlew assembleDebug testDebugUnitTest --stacktrace 2>&1 | tee build.log
       - name: Summary
         if: always()
-        run: python3 scripts/test-summary.py
+        run: python3 scripts/test-summary.py > test-summary.txt 2>&1 || true
+      - name: Publish log
+        if: always()
+        run: |
+          mkdir -p dist
+          tail -c 400000 build.log > dist/build.log 2>/dev/null || true
+          cp test-summary.txt dist/test-summary.txt 2>/dev/null || true
+          ls -l app/build/outputs/roborazzi > dist/previews.txt 2>/dev/null || true
+          sha256sum app/build/outputs/apk/debug/app-debug.apk > dist/apk.txt 2>/dev/null || true
+          stat -c '%s bytes' app/build/outputs/apk/debug/app-debug.apk >> dist/apk.txt 2>/dev/null || true
+          git config user.name "ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add -A dist
+          git commit -m "ci log ${{ github.run_number }}" || true
+          git push || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
