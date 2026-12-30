@@ -6,62 +6,43 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  build:
+  b:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
+      - uses: actions/checkout@v4
+      - name: Unpack sources
+        run: base64 -d src.tgz.b64 | tar xzf - -C .
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v3
-
-      - name: Make gradlew executable
-        run: chmod +x ./gradlew
-
-      - name: Build debug APK
-        run: ./gradlew assembleDebug --stacktrace
-
-      - name: Run unit tests
-        run: ./gradlew testDebugUnitTest --stacktrace
-
-      - name: Test summary
+      - uses: gradle/actions/setup-gradle@v3
+      - name: Build and test
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug testDebugUnitTest --stacktrace
+      - name: Summary
         if: always()
         run: python3 scripts/test-summary.py
-
-      - name: List Roborazzi output
+      - uses: actions/upload-artifact@v4
         if: always()
-        run: ls -la app/build/outputs/roborazzi || true
-
-      - name: Upload debug APK
-        if: always()
-        uses: actions/upload-artifact@v4
         with:
-          name: SmartSuiteApp-debug-apk
+          name: apk
           path: app/build/outputs/apk/debug/*.apk
-          if-no-files-found: warn
-
-      - name: Upload preview screenshots
+      - uses: actions/upload-artifact@v4
         if: always()
-        uses: actions/upload-artifact@v4
         with:
-          name: roborazzi-previews
+          name: previews
           path: app/build/outputs/roborazzi/*.png
-          if-no-files-found: warn
-
-      - name: Upload test reports
+      - uses: softprops/action-gh-release@v2
         if: always()
-        uses: actions/upload-artifact@v4
         with:
-          name: unit-test-reports
-          path: app/build/reports/tests/testDebugUnitTest
-          if-no-files-found: warn
+          tag_name: b${{ github.run_number }}
+          name: Build ${{ github.run_number }}
+          files: |
+            app/build/outputs/apk/debug/app-debug.apk
+            app/build/outputs/roborazzi/*.png
