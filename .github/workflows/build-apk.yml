@@ -15,7 +15,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unpack sources
-        run: base64 -d src.tgz.b64 | tar xzf - -C .
+        run: |
+          SRC=$(ls -1 src*.tgz.b64 | sort -V | tail -1)
+          echo "unpacking $SRC"
+          base64 -d "$SRC" | tar xzf - -C .
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
