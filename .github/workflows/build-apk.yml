@@ -16,7 +16,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unpack sources
         run: |
-          SRC=$(ls -1 src*.tgz.b64 | sort -V | tail -1)
+          SRC=src2.tgz.b64
+          ls -l "$SRC"
           echo "unpacking $SRC"
           base64 -d "$SRC" | tar xzf - -C .
       - uses: actions/setup-java@v4
