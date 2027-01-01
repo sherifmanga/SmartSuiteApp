@@ -8,14 +8,32 @@ PASS com.sherif.smartsuite.DiagnosticRedactionTest.ringBufferStaysUnderTwoMegaby
 PASS com.sherif.smartsuite.DiagnosticRedactionTest.loggerMasksSecretLookingValues
 PASS com.sherif.smartsuite.DiagnosticRedactionTest.guardedRecordsTheFailureInsteadOfSwallowingIt
 PASS com.sherif.smartsuite.DiagnosticRedactionTest.outsideVaultKeepsReadableFieldsButStillMasksCredentials
+PASS com.sherif.smartsuite.FreezeDialogMatcherTest.aSentenceThatMerelyMentionsTheButtonNeverConfirms
+PASS com.sherif.smartsuite.FreezeDialogMatcherTest.forceStopLabelsCoverSamsungArabicAndEnglish
+PASS com.sherif.smartsuite.FreezeDialogMatcherTest.aDialogIsRecognisedByItsPrimaryButton
+PASS com.sherif.smartsuite.FreezeDialogMatcherTest.ordinarySettingsRowsAreNotForceStop
+PASS com.sherif.smartsuite.FreezeDialogMatcherTest.arabicLettersAreUnifiedBeforeMatching
+PASS com.sherif.smartsuite.FreezeDialogMatcherTest.confirmLabelsAreExactAfterNormalisation
 PASS com.sherif.smartsuite.FreezeEnginePolicyTest.accessibilityRouteOnlyDrivesTheSettingsPackage
+PASS com.sherif.smartsuite.FreezeEnginePolicyTest.confirmedAndAlreadyStoppedAreBothRealFreezes
 PASS com.sherif.smartsuite.FreezeEnginePolicyTest.systemAppNeedsTheExplicitWarningBeforeFreezing
 PASS com.sherif.smartsuite.FreezeEnginePolicyTest.shizukuRouteUsesForceStopAndBackgroundAppOps
+PASS com.sherif.smartsuite.FreezeEnginePolicyTest.timeoutIsNeverReportedAsASuccess
 PASS com.sherif.smartsuite.FreezeEnginePolicyTest.shizukuEngineRefusesAProtectedPackage
 PASS com.sherif.smartsuite.FreezeEnginePolicyTest.accessibilityEngineReportsFailureWhenSettingsShowsNoForceStop
 PASS com.sherif.smartsuite.FreezeEnginePolicyTest.ordinaryAppIsAllowed
 PASS com.sherif.smartsuite.FreezeEnginePolicyTest.protectedPackagesCanNeverBeFrozen
 PASS com.sherif.smartsuite.FreezeEnginePolicyTest.userWhitelistProtectsAnOrdinaryApp
+PASS com.sherif.smartsuite.FreezeOutcomeTest.confirmedAndAlreadyStoppedCountAsStopped
+PASS com.sherif.smartsuite.FreezeOutcomeTest.failedTimeoutAndBusyNeverCountAsStopped
+PASS com.sherif.smartsuite.FreezeOutcomeTest.theSystemFlagWinsOverAnUncertainOutcome
+PASS com.sherif.smartsuite.FreezeOutcomeTest.everyOutcomeHasItsOwnArabicMessage
+PASS com.sherif.smartsuite.FreezeQueueCoordinatorTest.cancellingStopsBeforeTheNextApp
+PASS com.sherif.smartsuite.FreezeQueueCoordinatorTest.readinessNamesExactlyWhatIsMissing
+PASS com.sherif.smartsuite.FreezeQueueCoordinatorTest.aWhitelistArgumentAlsoExcludes
+PASS com.sherif.smartsuite.FreezeQueueCoordinatorTest.anEmptyPlanIsEmpty
+PASS com.sherif.smartsuite.FreezeQueueCoordinatorTest.runStopsEachCandidateInOrderAndCountsTheSummary
+PASS com.sherif.smartsuite.FreezeQueueCoordinatorTest.planKeepsOnlyRunningAllowedAppsInLabelOrder
 PASS com.sherif.smartsuite.GraphLayoutTest.empty graph has no nodes
 PASS com.sherif.smartsuite.GraphLayoutTest.control point of identical nodes does not divide by zero
 PASS com.sherif.smartsuite.GraphLayoutTest.ring nodes sit on the requested radius
@@ -31,6 +49,11 @@ PASS com.sherif.smartsuite.QrParserTest.https link is a link payload
 PASS com.sherif.smartsuite.QrParserTest.parser is case insensitive about the scheme
 PASS com.sherif.smartsuite.QrParserTest.wifi payload without security falls back to nopass
 PASS com.sherif.smartsuite.QrParserTest.plain text stays text
+PASS com.sherif.smartsuite.RecordingsMoverTest.aFailedWriteKeepsTheOriginalAndDropsThePartialCopy
+PASS com.sherif.smartsuite.RecordingsMoverTest.aShortCopyIsNotAcceptedEvenWhenTheStreamClosesCleanly
+PASS com.sherif.smartsuite.RecordingsMoverTest.aSuccessfulMoveDeletesTheOriginalAndReportsTheNewUri
+PASS com.sherif.smartsuite.RecordingsMoverTest.anUnreadableSourceIsReportedAndLeftAlone
+PASS com.sherif.smartsuite.RecordingsMoverTest.progressIsReportedForEveryFileInOrder
 PASS com.sherif.smartsuite.RecordingsStoreMediaTest.mime type follows the extension
 PASS com.sherif.smartsuite.RecordingsStoreMediaTest.rename keeps the row and the media type
 PASS com.sherif.smartsuite.RecordingsStoreMediaTest.rename to an empty name is refused
@@ -40,6 +63,10 @@ PASS com.sherif.smartsuite.RecordingsStoreTest.bytes keep their order
 PASS com.sherif.smartsuite.RecordingsStoreTest.kilobytes keep their order
 PASS com.sherif.smartsuite.RecordingsStoreTest.megabytes are isolated left to right
 PASS com.sherif.smartsuite.RecordingsStoreTest.arabic locale still renders latin digits in size labels
+PASS com.sherif.smartsuite.RoundFivePreviewTest.freezerQueueScreen
+PASS com.sherif.smartsuite.RoundFivePreviewTest.vaultHelpSheet
+PASS com.sherif.smartsuite.RoundFivePreviewTest.homeCreditsCard
+PASS com.sherif.smartsuite.RoundFivePreviewTest.vaultCsvPreview
 PASS com.sherif.smartsuite.RoundFourPreviewTest.freezerMainScreen
 PASS com.sherif.smartsuite.RoundFourPreviewTest.freezerStubbornDetailScreen
 PASS com.sherif.smartsuite.RoundFourPreviewTest.vaultBackupImportScreen
@@ -60,6 +87,10 @@ PASS com.sherif.smartsuite.ScreenPreviewTest.vaultEmailDetailsScreen
 PASS com.sherif.smartsuite.ScreenPreviewTest.homeScreen
 PASS com.sherif.smartsuite.ScreenPreviewTest.vaultAddServiceScreen
 PASS com.sherif.smartsuite.ScreenPreviewTest.captureScreen
+PASS com.sherif.smartsuite.ScreenshotRoutingTest.dispatchRunsExactlyOneBranch
+PASS com.sherif.smartsuite.ScreenshotRoutingTest.missingSessionAsksForPermissionFirst
+PASS com.sherif.smartsuite.ScreenshotRoutingTest.activeSessionRoutesStraightToTheService
+PASS com.sherif.smartsuite.ScreenshotRoutingTest.permissionRouteCarriesTheScreenshotAction
 PASS com.sherif.smartsuite.SecureClipboardTest.clears only when the clipboard still holds the copied value
 PASS com.sherif.smartsuite.SecureClipboardTest.clear delay is thirty seconds
 PASS com.sherif.smartsuite.VaultBackupTest.encrypted backup round trips with the right password
@@ -68,6 +99,14 @@ PASS com.sherif.smartsuite.VaultBackupTest.wrong password does not decrypt
 PASS com.sherif.smartsuite.VaultBackupWrongPasswordTest.truncated file is refused
 PASS com.sherif.smartsuite.VaultBackupWrongPasswordTest.right password round-trips the payload
 PASS com.sherif.smartsuite.VaultBackupWrongPasswordTest.wrong password is rejected
+PASS com.sherif.smartsuite.VaultCsvCodecTest.exportStartsWithABomSoExcelShowsArabic
+PASS com.sherif.smartsuite.VaultCsvCodecTest.aBomIsStrippedOnDecode
+PASS com.sherif.smartsuite.VaultCsvCodecTest.emptyRowsAreIgnored
+PASS com.sherif.smartsuite.VaultCsvCodecTest.windows1256ArabicIsDecodedWhenTheBytesAreNotUtf8
+PASS com.sherif.smartsuite.VaultCsvCodecTest.englishHeaderWithQuotesAndMultilineNotes
+PASS com.sherif.smartsuite.VaultCsvCodecTest.arabicHeaderInAnyColumnOrder
+PASS com.sherif.smartsuite.VaultCsvCodecTest.rowsWithoutAHeaderFallBackToTheDocumentedOrder
+PASS com.sherif.smartsuite.VaultCsvCodecTest.aFieldWithAQuoteIsEscaped
 PASS com.sherif.smartsuite.VaultFlagSecureTest.flagSecureIsOnForTheVaultAndClearedWhenLeaving
 PASS com.sherif.smartsuite.VaultLockTest.no background timestamp means no lock
 PASS com.sherif.smartsuite.VaultLockTest.locks at exactly sixty seconds
@@ -85,4 +124,4 @@ PASS com.sherif.smartsuite.VaultSearchTest.blank query returns everything
 PASS com.sherif.smartsuite.VaultSearchTest.unmatched query returns nothing
 PASS com.sherif.smartsuite.VaultSearchTest.query matches a service name and keeps only that service
 PASS com.sherif.smartsuite.VaultSearchTest.query matches service notes
-TOTAL tests=87 failures=0 errors=0 skipped=0
+TOTAL tests=126 failures=0 errors=0 skipped=0
