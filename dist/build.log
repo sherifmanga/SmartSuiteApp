@@ -11,6 +11,11 @@ Here are the highlights of this release:
 For more details see https://docs.gradle.org/8.7/release-notes.html
 
 Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :app
+WARNING: BuildType 'debug' is both debuggable and has 'isMinifyEnabled' set to true.
+Debuggable builds are no longer name minified and all code optimizations and obfuscation will be disabled.
+
 > Task :app:preBuild UP-TO-DATE
 > Task :app:preDebugBuild UP-TO-DATE
 > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
@@ -26,32 +31,33 @@ Starting a Gradle Daemon (subsequent builds will be faster)
 > Task :app:parseDebugLocalResources
 > Task :app:processDebugMainManifest
 > Task :app:processDebugManifest
-> Task :app:javaPreCompileDebug
 > Task :app:mergeDebugShaders
 > Task :app:compileDebugShaders NO-SOURCE
 > Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:javaPreCompileDebug
 > Task :app:mergeDebugAssets
-> Task :app:desugarDebugFileDependencies
 > Task :app:compressDebugAssets
-> Task :app:mergeDebugStartupProfile
-> Task :app:processDebugManifestForPackage
 > Task :app:checkDebugDuplicateClasses
-> Task :app:processDebugResources
-> Task :app:mergeExtDexDebug
+> Task :app:mergeDebugArtProfile
+> Task :app:extractProguardFiles
+> Task :app:mergeDebugStartupProfile
+> Task :app:processApplicationManifestDebugForBundle
 > Task :app:mergeDebugJniLibFolders
-> Task :app:mergeLibDexDebug
 > Task :app:mergeDebugNativeLibs
 > Task :app:validateSigningDebug
-> Task :app:writeDebugAppMetadata
-> Task :app:writeDebugSigningConfigVersions
-> Task :app:preDebugUnitTestBuild UP-TO-DATE
-> Task :app:javaPreCompileDebugUnitTest
-> Task :app:packageDebugUnitTestForUnitTest
-> Task :app:generateDebugUnitTestConfig
+> Task :app:processDebugManifestForPackage
 
 > Task :app:stripDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libbarhopper_v3.so, libdatastore_shared_counter.so, libimage_processing_util_jni.so, libsqlcipher.so.
 
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest
+> Task :app:processDebugResources
+> Task :app:packageDebugUnitTestForUnitTest
+> Task :app:generateDebugUnitTestConfig
+> Task :app:bundleDebugResources
 > Task :app:kspDebugKotlin
 
 > Task :app:compileDebugKotlin
@@ -60,20 +66,17 @@ w: file:///home/runner/work/SmartSuiteApp/SmartSuiteApp/app/src/main/java/com/sh
 w: file:///home/runner/work/SmartSuiteApp/SmartSuiteApp/app/src/main/java/com/sherif/smartsuite/ui/screens/VaultGraphScreen.kt:487:29 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
 
 > Task :app:compileDebugJavaWithJavac
-> Task :app:dexBuilderDebug
-> Task :app:mergeDebugGlobalSynthetics
+> Task :app:mergeDebugGeneratedProguardFiles
 > Task :app:processDebugJavaRes
-> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:expandDebugArtProfileWildcards
 > Task :app:bundleDebugClassesToCompileJar
-> Task :app:mergeProjectDexDebug
+> Task :app:bundleDebugClassesToRuntimeJar
 > Task :app:mergeDebugJavaResource
-> Task :app:packageDebug
-> Task :app:createDebugApkListingFileRedirect
-> Task :app:assembleDebug
 > Task :app:kspDebugUnitTestKotlin
 > Task :app:compileDebugUnitTestKotlin
 > Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :app:processDebugUnitTestJavaRes
+> Task :app:minifyDebugWithR8
 > Task :app:testDebugUnitTest
 
 Exception in thread "SDK 33 Main Thread" ---- read threw an exception
@@ -81,5 +84,10 @@ Exception in thread "SDK 33 Main Thread" ---- read threw an exception
 Exception in thread "SDK 33 Main Thread" ---- read threw an exception
 --- Failed to create image decoder with message 'unimplemented'
 
-BUILD SUCCESSFUL in 3m 40s
-47 actionable tasks: 47 executed
+> Task :app:shrinkDebugRes
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+
+BUILD SUCCESSFUL in 3m 7s
+49 actionable tasks: 49 executed
