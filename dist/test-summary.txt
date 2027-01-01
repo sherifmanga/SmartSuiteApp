@@ -8,6 +8,10 @@ PASS com.sherif.smartsuite.DiagnosticRedactionTest.ringBufferStaysUnderTwoMegaby
 PASS com.sherif.smartsuite.DiagnosticRedactionTest.loggerMasksSecretLookingValues
 PASS com.sherif.smartsuite.DiagnosticRedactionTest.guardedRecordsTheFailureInsteadOfSwallowingIt
 PASS com.sherif.smartsuite.DiagnosticRedactionTest.outsideVaultKeepsReadableFieldsButStillMasksCredentials
+PASS com.sherif.smartsuite.FreezeConfirmingGuardTest.aResetCycleCanConfirmAgain
+PASS com.sherif.smartsuite.FreezeConfirmingGuardTest.theDefaultSettleDelayIsAQuarterOfASecond
+PASS com.sherif.smartsuite.FreezeConfirmingGuardTest.aSettleWithoutAClickDoesNothing
+PASS com.sherif.smartsuite.FreezeConfirmingGuardTest.twoEventsInsideTheSettleWindowCompleteOnlyOnce
 PASS com.sherif.smartsuite.FreezeDialogMatcherTest.aSentenceThatMerelyMentionsTheButtonNeverConfirms
 PASS com.sherif.smartsuite.FreezeDialogMatcherTest.forceStopLabelsCoverSamsungArabicAndEnglish
 PASS com.sherif.smartsuite.FreezeDialogMatcherTest.aDialogIsRecognisedByItsPrimaryButton
@@ -43,6 +47,13 @@ PASS com.sherif.smartsuite.HomeCountersDataStoreTest.countersSurviveViewModelRec
 PASS com.sherif.smartsuite.HomeCountersDataStoreTest.negativeCountsAreClampedToZero
 PASS com.sherif.smartsuite.OverlayPreviewTest.overlayIdle
 PASS com.sherif.smartsuite.OverlayPreviewTest.overlayRecording
+PASS com.sherif.smartsuite.PasswordGeneratorTest.strengthGrowsWithLengthAndVariety
+PASS com.sherif.smartsuite.PasswordGeneratorTest.everySelectedClassAppearsAtLeastOnce
+PASS com.sherif.smartsuite.PasswordGeneratorTest.disabledClassesNeverAppear
+PASS com.sherif.smartsuite.PasswordGeneratorTest.everyClassDisabledStillProducesAPassword
+PASS com.sherif.smartsuite.PasswordGeneratorTest.theStrengthLabelIsNeverTheSameForWeakAndStrong
+PASS com.sherif.smartsuite.PasswordGeneratorTest.theLengthIsClampedToTheAllowedRange
+PASS com.sherif.smartsuite.PasswordGeneratorTest.theRequestedLengthIsAlwaysRespected
 PASS com.sherif.smartsuite.QrParserTest.otpauth payload reads issuer and account
 PASS com.sherif.smartsuite.QrParserTest.wifi payload exposes ssid and security
 PASS com.sherif.smartsuite.QrParserTest.https link is a link payload
@@ -73,6 +84,10 @@ PASS com.sherif.smartsuite.RoundFourPreviewTest.vaultBackupImportScreen
 PASS com.sherif.smartsuite.RoundFourPreviewTest.vaultBackupExportScreen
 PASS com.sherif.smartsuite.RoundFourPreviewTest.vaultMainScreen
 PASS com.sherif.smartsuite.RoundFourPreviewTest.vaultAddEmailScreen
+PASS com.sherif.smartsuite.RoundSixPreviewTest.vaultSecurityAudit
+PASS com.sherif.smartsuite.RoundSixPreviewTest.vaultPasswordGen
+PASS com.sherif.smartsuite.RoundSixPreviewTest.vaultMainV6
+PASS com.sherif.smartsuite.RoundSixPreviewTest.vaultCsvReviewV6
 PASS com.sherif.smartsuite.ScanHistoryTest.newest entry goes first
 PASS com.sherif.smartsuite.ScanHistoryTest.blank entries are ignored
 PASS com.sherif.smartsuite.ScanHistoryTest.history is capped at the limit
@@ -92,7 +107,12 @@ PASS com.sherif.smartsuite.ScreenshotRoutingTest.missingSessionAsksForPermission
 PASS com.sherif.smartsuite.ScreenshotRoutingTest.activeSessionRoutesStraightToTheService
 PASS com.sherif.smartsuite.ScreenshotRoutingTest.permissionRouteCarriesTheScreenshotAction
 PASS com.sherif.smartsuite.SecureClipboardTest.clears only when the clipboard still holds the copied value
-PASS com.sherif.smartsuite.SecureClipboardTest.clear delay is thirty seconds
+PASS com.sherif.smartsuite.SecureClipboardTest.clear delay is forty five seconds
+PASS com.sherif.smartsuite.VaultAutoLockTest.theDefaultDelayIsOneMinute
+PASS com.sherif.smartsuite.VaultAutoLockTest.anAppThatNeverLeftTheForegroundNeverLocks
+PASS com.sherif.smartsuite.VaultAutoLockTest.theStoredDelayHasAFourStepMenu
+PASS com.sherif.smartsuite.VaultAutoLockTest.instantLocksAsSoonAsTheAppLeavesTheForeground
+PASS com.sherif.smartsuite.VaultAutoLockTest.thirtySecondsAndFiveMinutesRespectTheirOwnBoundaries
 PASS com.sherif.smartsuite.VaultBackupTest.encrypted backup round trips with the right password
 PASS com.sherif.smartsuite.VaultBackupTest.ciphertext does not contain the plain secret
 PASS com.sherif.smartsuite.VaultBackupTest.wrong password does not decrypt
@@ -124,4 +144,12 @@ PASS com.sherif.smartsuite.VaultSearchTest.blank query returns everything
 PASS com.sherif.smartsuite.VaultSearchTest.unmatched query returns nothing
 PASS com.sherif.smartsuite.VaultSearchTest.query matches a service name and keeps only that service
 PASS com.sherif.smartsuite.VaultSearchTest.query matches service notes
-TOTAL tests=126 failures=0 errors=0 skipped=0
+PASS com.sherif.smartsuite.VaultSecurityAuditTest.anEmptyVaultScoresOneHundredWithNoFindings
+PASS com.sherif.smartsuite.VaultSecurityAuditTest.reuseAcrossTwoServicesIsOneDuplicateGroup
+PASS com.sherif.smartsuite.VaultSecurityAuditTest.aCommonPasswordIsWeakEvenWhenLongEnough
+PASS com.sherif.smartsuite.VaultSecurityAuditTest.aPasswordWithNoVarietyIsWeak
+PASS com.sherif.smartsuite.VaultSecurityAuditTest.aShortPasswordIsWeak
+PASS com.sherif.smartsuite.VaultSecurityAuditTest.weakAndStrongAreCountedAndScored
+PASS com.sherif.smartsuite.VaultSecurityAuditTest.aLongMixedPasswordIsStrong
+PASS com.sherif.smartsuite.VaultSecurityAuditTest.aCleanVaultScoresOneHundred
+TOTAL tests=154 failures=0 errors=0 skipped=0
