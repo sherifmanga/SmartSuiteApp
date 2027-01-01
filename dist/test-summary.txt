@@ -9,7 +9,7 @@ PASS com.sherif.smartsuite.DiagnosticRedactionTest.loggerMasksSecretLookingValue
 PASS com.sherif.smartsuite.DiagnosticRedactionTest.guardedRecordsTheFailureInsteadOfSwallowingIt
 PASS com.sherif.smartsuite.DiagnosticRedactionTest.outsideVaultKeepsReadableFieldsButStillMasksCredentials
 PASS com.sherif.smartsuite.FreezeConfirmingGuardTest.aResetCycleCanConfirmAgain
-PASS com.sherif.smartsuite.FreezeConfirmingGuardTest.theDefaultSettleDelayIsAQuarterOfASecond
+PASS com.sherif.smartsuite.FreezeConfirmingGuardTest.theDefaultSettleDelayIsShortEnoughToSkipTheDialogAnimation
 PASS com.sherif.smartsuite.FreezeConfirmingGuardTest.aSettleWithoutAClickDoesNothing
 PASS com.sherif.smartsuite.FreezeConfirmingGuardTest.twoEventsInsideTheSettleWindowCompleteOnlyOnce
 PASS com.sherif.smartsuite.FreezeConfirmingGuardTest.thePendingTimeoutIsShortEnoughThatNoSecondBackCanFire
@@ -33,6 +33,12 @@ PASS com.sherif.smartsuite.FreezeEnginePolicyTest.accessibilityEngineReportsFail
 PASS com.sherif.smartsuite.FreezeEnginePolicyTest.ordinaryAppIsAllowed
 PASS com.sherif.smartsuite.FreezeEnginePolicyTest.protectedPackagesCanNeverBeFrozen
 PASS com.sherif.smartsuite.FreezeEnginePolicyTest.userWhitelistProtectsAnOrdinaryApp
+PASS com.sherif.smartsuite.FreezeNavigationPolicyTest.aRefusedForceStopClickDoesNotMoveTheCycleOn
+PASS com.sherif.smartsuite.FreezeNavigationPolicyTest.noBackGestureWhileAnotherAppFollows
+PASS com.sherif.smartsuite.FreezeNavigationPolicyTest.cancellingTheQueueSendsTheOneBackItOwed
+PASS com.sherif.smartsuite.FreezeNavigationPolicyTest.exactlyOneBackAfterTheLastApp
+PASS com.sherif.smartsuite.FreezeNavigationPolicyTest.twoEventsInsideTheSettleWindowCompleteOnlyOnce
+PASS com.sherif.smartsuite.FreezeNavigationPolicyTest.theTimingsMatchTheNewSpec
 PASS com.sherif.smartsuite.FreezeOutcomeTest.confirmedAndAlreadyStoppedCountAsStopped
 PASS com.sherif.smartsuite.FreezeOutcomeTest.failedTimeoutAndBusyNeverCountAsStopped
 PASS com.sherif.smartsuite.FreezeOutcomeTest.theSystemFlagWinsOverAnUncertainOutcome
@@ -95,6 +101,7 @@ PASS com.sherif.smartsuite.RoundSixPreviewTest.freezerEngineStatus
 PASS com.sherif.smartsuite.RoundSixPreviewTest.vaultPasswordGen
 PASS com.sherif.smartsuite.RoundSixPreviewTest.vaultMainV6
 PASS com.sherif.smartsuite.RoundSixPreviewTest.vaultCsvReviewV6
+PASS com.sherif.smartsuite.RoundSixPreviewTest.homeInfoMarkV6
 PASS com.sherif.smartsuite.ScanHistoryTest.newest entry goes first
 PASS com.sherif.smartsuite.ScanHistoryTest.blank entries are ignored
 PASS com.sherif.smartsuite.ScanHistoryTest.history is capped at the limit
@@ -159,4 +166,4 @@ PASS com.sherif.smartsuite.VaultSecurityAuditTest.aShortPasswordIsWeak
 PASS com.sherif.smartsuite.VaultSecurityAuditTest.weakAndStrongAreCountedAndScored
 PASS com.sherif.smartsuite.VaultSecurityAuditTest.aLongMixedPasswordIsStrong
 PASS com.sherif.smartsuite.VaultSecurityAuditTest.aCleanVaultScoresOneHundred
-TOTAL tests=161 failures=0 errors=0 skipped=0
+TOTAL tests=168 failures=0 errors=0 skipped=0

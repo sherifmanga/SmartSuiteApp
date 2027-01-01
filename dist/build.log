@@ -45,8 +45,8 @@ Debuggable builds are no longer name minified and all code optimizations and obf
 > Task :app:mergeDebugStartupProfile
 > Task :app:processApplicationManifestDebugForBundle
 > Task :app:mergeDebugJniLibFolders
-> Task :app:bundleDebugResources
 > Task :app:mergeDebugNativeLibs
+> Task :app:bundleDebugResources
 > Task :app:validateSigningDebug
 > Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
@@ -59,6 +59,8 @@ Debuggable builds are no longer name minified and all code optimizations and obf
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libbarhopper_v3.so, libdatastore_shared_counter.so, libimage_processing_util_jni.so, libsqlcipher.so.
 
 > Task :app:kspDebugKotlin
+e: The daemon has terminated unexpectedly on startup attempt #1 with error code: 0. The daemon process output:
+    1. Kotlin compile daemon is ready
 
 > Task :app:compileDebugKotlin
 w: file:///home/runner/work/SmartSuiteApp/SmartSuiteApp/app/src/main/java/com/sherif/smartsuite/capture/ScreenCaptureService.kt:361:9 'fun stopForeground(p0: Boolean): Unit' is deprecated. Deprecated in Java.
@@ -68,8 +70,8 @@ w: file:///home/runner/work/SmartSuiteApp/SmartSuiteApp/app/src/main/java/com/sh
 > Task :app:compileDebugJavaWithJavac
 > Task :app:mergeDebugGeneratedProguardFiles
 > Task :app:processDebugJavaRes
-> Task :app:bundleDebugClassesToRuntimeJar
 > Task :app:expandDebugArtProfileWildcards
+> Task :app:bundleDebugClassesToRuntimeJar
 > Task :app:bundleDebugClassesToCompileJar
 > Task :app:mergeDebugJavaResource
 > Task :app:kspDebugUnitTestKotlin
@@ -89,5 +91,5 @@ Exception in thread "SDK 33 Main Thread" ---- read threw an exception
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
 
-BUILD SUCCESSFUL in 3m 19s
+BUILD SUCCESSFUL in 3m 49s
 49 actionable tasks: 49 executed
