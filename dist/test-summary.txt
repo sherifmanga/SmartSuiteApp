@@ -19,6 +19,10 @@ PASS com.sherif.smartsuite.FreezeDialogMatcherTest.aDialogIsRecognisedByItsPrima
 PASS com.sherif.smartsuite.FreezeDialogMatcherTest.ordinarySettingsRowsAreNotForceStop
 PASS com.sherif.smartsuite.FreezeDialogMatcherTest.arabicLettersAreUnifiedBeforeMatching
 PASS com.sherif.smartsuite.FreezeDialogMatcherTest.confirmLabelsAreExactAfterNormalisation
+PASS com.sherif.smartsuite.FreezeEngineChoiceTest.theFallbackAsksForAccessibilityAndNotForShizuku
+PASS com.sherif.smartsuite.FreezeEngineChoiceTest.aStoppedShizukuFallsBackToTheAccessibilityRoute
+PASS com.sherif.smartsuite.FreezeEngineChoiceTest.shizukuWinsWheneverItIsReadyWhateverTheUserPicked
+PASS com.sherif.smartsuite.FreezeEngineChoiceTest.theSilentRouteAsksForShizukuWhenItIsChosenAndReady
 PASS com.sherif.smartsuite.FreezeEnginePolicyTest.accessibilityRouteOnlyDrivesTheSettingsPackage
 PASS com.sherif.smartsuite.FreezeEnginePolicyTest.confirmedAndAlreadyStoppedAreBothRealFreezes
 PASS com.sherif.smartsuite.FreezeEnginePolicyTest.systemAppNeedsTheExplicitWarningBeforeFreezing
@@ -87,6 +91,7 @@ PASS com.sherif.smartsuite.RoundFourPreviewTest.vaultMainScreen
 PASS com.sherif.smartsuite.RoundFourPreviewTest.vaultAddEmailScreen
 PASS com.sherif.smartsuite.RoundSixPreviewTest.vaultSecurityAudit
 PASS com.sherif.smartsuite.RoundSixPreviewTest.homeCreditsV6
+PASS com.sherif.smartsuite.RoundSixPreviewTest.freezerEngineStatus
 PASS com.sherif.smartsuite.RoundSixPreviewTest.vaultPasswordGen
 PASS com.sherif.smartsuite.RoundSixPreviewTest.vaultMainV6
 PASS com.sherif.smartsuite.RoundSixPreviewTest.vaultCsvReviewV6
@@ -154,4 +159,4 @@ PASS com.sherif.smartsuite.VaultSecurityAuditTest.aShortPasswordIsWeak
 PASS com.sherif.smartsuite.VaultSecurityAuditTest.weakAndStrongAreCountedAndScored
 PASS com.sherif.smartsuite.VaultSecurityAuditTest.aLongMixedPasswordIsStrong
 PASS com.sherif.smartsuite.VaultSecurityAuditTest.aCleanVaultScoresOneHundred
-TOTAL tests=156 failures=0 errors=0 skipped=0
+TOTAL tests=161 failures=0 errors=0 skipped=0
