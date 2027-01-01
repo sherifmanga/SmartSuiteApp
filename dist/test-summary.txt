@@ -12,6 +12,7 @@ PASS com.sherif.smartsuite.FreezeConfirmingGuardTest.aResetCycleCanConfirmAgain
 PASS com.sherif.smartsuite.FreezeConfirmingGuardTest.theDefaultSettleDelayIsAQuarterOfASecond
 PASS com.sherif.smartsuite.FreezeConfirmingGuardTest.aSettleWithoutAClickDoesNothing
 PASS com.sherif.smartsuite.FreezeConfirmingGuardTest.twoEventsInsideTheSettleWindowCompleteOnlyOnce
+PASS com.sherif.smartsuite.FreezeConfirmingGuardTest.thePendingTimeoutIsShortEnoughThatNoSecondBackCanFire
 PASS com.sherif.smartsuite.FreezeDialogMatcherTest.aSentenceThatMerelyMentionsTheButtonNeverConfirms
 PASS com.sherif.smartsuite.FreezeDialogMatcherTest.forceStopLabelsCoverSamsungArabicAndEnglish
 PASS com.sherif.smartsuite.FreezeDialogMatcherTest.aDialogIsRecognisedByItsPrimaryButton
@@ -85,6 +86,7 @@ PASS com.sherif.smartsuite.RoundFourPreviewTest.vaultBackupExportScreen
 PASS com.sherif.smartsuite.RoundFourPreviewTest.vaultMainScreen
 PASS com.sherif.smartsuite.RoundFourPreviewTest.vaultAddEmailScreen
 PASS com.sherif.smartsuite.RoundSixPreviewTest.vaultSecurityAudit
+PASS com.sherif.smartsuite.RoundSixPreviewTest.homeCreditsV6
 PASS com.sherif.smartsuite.RoundSixPreviewTest.vaultPasswordGen
 PASS com.sherif.smartsuite.RoundSixPreviewTest.vaultMainV6
 PASS com.sherif.smartsuite.RoundSixPreviewTest.vaultCsvReviewV6
@@ -152,4 +154,4 @@ PASS com.sherif.smartsuite.VaultSecurityAuditTest.aShortPasswordIsWeak
 PASS com.sherif.smartsuite.VaultSecurityAuditTest.weakAndStrongAreCountedAndScored
 PASS com.sherif.smartsuite.VaultSecurityAuditTest.aLongMixedPasswordIsStrong
 PASS com.sherif.smartsuite.VaultSecurityAuditTest.aCleanVaultScoresOneHundred
-TOTAL tests=154 failures=0 errors=0 skipped=0
+TOTAL tests=156 failures=0 errors=0 skipped=0

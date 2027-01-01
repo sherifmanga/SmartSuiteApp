@@ -1,2 +1,2 @@
-b7d7b8c918657a6b6da563f542bbc935910d90609ede4c6199186405e5680841  app/build/outputs/apk/debug/app-debug.apk
-26179136 bytes
+8047315b13433bed5e41fe2c17a17f556b6256e99bf246fd99a7cb69f5eeae29  app/build/outputs/apk/debug/app-debug.apk
+26179268 bytes
