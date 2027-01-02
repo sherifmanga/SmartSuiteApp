@@ -1,13 +1,13 @@
-PASS com.sherif.smartsuite.ArabicCounterComposeTest.counterRendersArabicIndicDigits
-PASS com.sherif.smartsuite.CapturePrefsTest.floating button switch and side survive a reload
-PASS com.sherif.smartsuite.CapturePrefsTest.no folder means app storage
-PASS com.sherif.smartsuite.CapturePrefsTest.saving folder keeps the picked uri and a readable label
-PASS com.sherif.smartsuite.CapturePrefsTest.floating button is on by default and sits on the right
-PASS com.sherif.smartsuite.DiagnosticRedactionTest.vaultSnapshotReplacesEveryFieldWithRedactedMarker
-PASS com.sherif.smartsuite.DiagnosticRedactionTest.ringBufferStaysUnderTwoMegabytes
-PASS com.sherif.smartsuite.DiagnosticRedactionTest.loggerMasksSecretLookingValues
-PASS com.sherif.smartsuite.DiagnosticRedactionTest.guardedRecordsTheFailureInsteadOfSwallowingIt
-PASS com.sherif.smartsuite.DiagnosticRedactionTest.outsideVaultKeepsReadableFieldsButStillMasksCredentials
+FAIL com.sherif.smartsuite.ArabicCounterComposeTest.counterRendersArabicIndicDigits
+FAIL com.sherif.smartsuite.CapturePrefsTest.floating button switch and side survive a reload
+FAIL com.sherif.smartsuite.CapturePrefsTest.no folder means app storage
+FAIL com.sherif.smartsuite.CapturePrefsTest.saving folder keeps the picked uri and a readable label
+FAIL com.sherif.smartsuite.CapturePrefsTest.floating button is on by default and sits on the right
+FAIL com.sherif.smartsuite.DiagnosticRedactionTest.vaultSnapshotReplacesEveryFieldWithRedactedMarker
+FAIL com.sherif.smartsuite.DiagnosticRedactionTest.ringBufferStaysUnderTwoMegabytes
+FAIL com.sherif.smartsuite.DiagnosticRedactionTest.loggerMasksSecretLookingValues
+FAIL com.sherif.smartsuite.DiagnosticRedactionTest.guardedRecordsTheFailureInsteadOfSwallowingIt
+FAIL com.sherif.smartsuite.DiagnosticRedactionTest.outsideVaultKeepsReadableFieldsButStillMasksCredentials
 PASS com.sherif.smartsuite.FreezeConfirmingGuardTest.aResetCycleCanConfirmAgain
 PASS com.sherif.smartsuite.FreezeConfirmingGuardTest.theDefaultSettleDelayIsShortEnoughToSkipTheDialogAnimation
 PASS com.sherif.smartsuite.FreezeConfirmingGuardTest.aSettleWithoutAClickDoesNothing
@@ -60,8 +60,8 @@ PASS com.sherif.smartsuite.MediaFolderResolverTest.videosAndScreenshotsStayInSep
 PASS com.sherif.smartsuite.MediaFolderResolverTest.theSameFolderIsReusedForEveryCapture
 PASS com.sherif.smartsuite.MediaFolderResolverTest.segmentsAreSingleNamesWithoutSlashes
 PASS com.sherif.smartsuite.MediaFolderResolverTest.aSlashInsideASegmentIsRefusedRatherThanCreatingAFolder
-PASS com.sherif.smartsuite.OverlayPreviewTest.overlayIdle
-PASS com.sherif.smartsuite.OverlayPreviewTest.overlayRecording
+FAIL com.sherif.smartsuite.OverlayPreviewTest.overlayIdle
+FAIL com.sherif.smartsuite.OverlayPreviewTest.overlayRecording
 PASS com.sherif.smartsuite.PasswordGeneratorTest.strengthGrowsWithLengthAndVariety
 PASS com.sherif.smartsuite.PasswordGeneratorTest.everySelectedClassAppearsAtLeastOnce
 PASS com.sherif.smartsuite.PasswordGeneratorTest.disabledClassesNeverAppear
@@ -80,56 +80,56 @@ PASS com.sherif.smartsuite.RecordingsMoverTest.aShortCopyIsNotAcceptedEvenWhenTh
 PASS com.sherif.smartsuite.RecordingsMoverTest.aSuccessfulMoveDeletesTheOriginalAndReportsTheNewUri
 PASS com.sherif.smartsuite.RecordingsMoverTest.anUnreadableSourceIsReportedAndLeftAlone
 PASS com.sherif.smartsuite.RecordingsMoverTest.progressIsReportedForEveryFileInOrder
-PASS com.sherif.smartsuite.RecordingsStoreFileTest.theOriginalExtensionIsKeptWhenTheUserTypesNone
-PASS com.sherif.smartsuite.RecordingsStoreFileTest.theRowIsKeptOnlyWhenTheProviderRefusedTheDelete
-PASS com.sherif.smartsuite.RecordingsStoreFileTest.theIndexIsUntouchedWhenTheRenameFails
-PASS com.sherif.smartsuite.RecordingsStoreFileTest.aSuccessfulRenameKeepsTheExtensionAndMovesTheFile
-PASS com.sherif.smartsuite.RecordingsStoreFileTest.mimeOfReadsTheNameNotThePath
-PASS com.sherif.smartsuite.RecordingsStoreFileTest.aRealFileDeleteAlsoDropsTheRow
-PASS com.sherif.smartsuite.RecordingsStoreMediaTest.mime type follows the extension
-PASS com.sherif.smartsuite.RecordingsStoreMediaTest.rename keeps the row and the media type
-PASS com.sherif.smartsuite.RecordingsStoreMediaTest.rename to an empty name is refused
-PASS com.sherif.smartsuite.RecordingsStoreMediaTest.mp4 and png are both listed newest first
-PASS com.sherif.smartsuite.RecordingsStoreMediaTest.delete removes only the requested row
+FAIL com.sherif.smartsuite.RecordingsStoreFileTest.theOriginalExtensionIsKeptWhenTheUserTypesNone
+FAIL com.sherif.smartsuite.RecordingsStoreFileTest.theRowIsKeptOnlyWhenTheProviderRefusedTheDelete
+FAIL com.sherif.smartsuite.RecordingsStoreFileTest.theIndexIsUntouchedWhenTheRenameFails
+FAIL com.sherif.smartsuite.RecordingsStoreFileTest.aSuccessfulRenameKeepsTheExtensionAndMovesTheFile
+FAIL com.sherif.smartsuite.RecordingsStoreFileTest.mimeOfReadsTheNameNotThePath
+FAIL com.sherif.smartsuite.RecordingsStoreFileTest.aRealFileDeleteAlsoDropsTheRow
+FAIL com.sherif.smartsuite.RecordingsStoreMediaTest.mime type follows the extension
+FAIL com.sherif.smartsuite.RecordingsStoreMediaTest.rename keeps the row and the media type
+FAIL com.sherif.smartsuite.RecordingsStoreMediaTest.rename to an empty name is refused
+FAIL com.sherif.smartsuite.RecordingsStoreMediaTest.mp4 and png are both listed newest first
+FAIL com.sherif.smartsuite.RecordingsStoreMediaTest.delete removes only the requested row
 PASS com.sherif.smartsuite.RecordingsStoreTest.bytes keep their order
 PASS com.sherif.smartsuite.RecordingsStoreTest.kilobytes keep their order
 PASS com.sherif.smartsuite.RecordingsStoreTest.megabytes are isolated left to right
 PASS com.sherif.smartsuite.RecordingsStoreTest.arabic locale still renders latin digits in size labels
-PASS com.sherif.smartsuite.RoundFivePreviewTest.freezerQueueScreen
-PASS com.sherif.smartsuite.RoundFivePreviewTest.vaultHelpSheet
-PASS com.sherif.smartsuite.RoundFivePreviewTest.homeCreditsCard
-PASS com.sherif.smartsuite.RoundFivePreviewTest.vaultCsvPreview
-PASS com.sherif.smartsuite.RoundFourPreviewTest.freezerMainScreen
-PASS com.sherif.smartsuite.RoundFourPreviewTest.freezerStubbornDetailScreen
-PASS com.sherif.smartsuite.RoundFourPreviewTest.vaultBackupImportScreen
-PASS com.sherif.smartsuite.RoundFourPreviewTest.vaultBackupExportScreen
-PASS com.sherif.smartsuite.RoundFourPreviewTest.vaultMainScreen
-PASS com.sherif.smartsuite.RoundFourPreviewTest.vaultAddEmailScreen
-PASS com.sherif.smartsuite.RoundSixPreviewTest.vaultSecurityAudit
-PASS com.sherif.smartsuite.RoundSixPreviewTest.homeCreditsV6
-PASS com.sherif.smartsuite.RoundSixPreviewTest.freezerEngineStatus
-PASS com.sherif.smartsuite.RoundSixPreviewTest.vaultPasswordGen
-PASS com.sherif.smartsuite.RoundSixPreviewTest.vaultMainV6
-PASS com.sherif.smartsuite.RoundSixPreviewTest.vaultCsvReviewV6
-PASS com.sherif.smartsuite.RoundSixPreviewTest.homeInfoMarkV6
+FAIL com.sherif.smartsuite.RoundFivePreviewTest.freezerQueueScreen
+FAIL com.sherif.smartsuite.RoundFivePreviewTest.vaultHelpSheet
+FAIL com.sherif.smartsuite.RoundFivePreviewTest.homeCreditsCard
+FAIL com.sherif.smartsuite.RoundFivePreviewTest.vaultCsvPreview
+FAIL com.sherif.smartsuite.RoundFourPreviewTest.freezerMainScreen
+FAIL com.sherif.smartsuite.RoundFourPreviewTest.freezerStubbornDetailScreen
+FAIL com.sherif.smartsuite.RoundFourPreviewTest.vaultBackupImportScreen
+FAIL com.sherif.smartsuite.RoundFourPreviewTest.vaultBackupExportScreen
+FAIL com.sherif.smartsuite.RoundFourPreviewTest.vaultMainScreen
+FAIL com.sherif.smartsuite.RoundFourPreviewTest.vaultAddEmailScreen
+FAIL com.sherif.smartsuite.RoundSixPreviewTest.vaultSecurityAudit
+FAIL com.sherif.smartsuite.RoundSixPreviewTest.homeCreditsV6
+FAIL com.sherif.smartsuite.RoundSixPreviewTest.freezerEngineStatus
+FAIL com.sherif.smartsuite.RoundSixPreviewTest.vaultPasswordGen
+FAIL com.sherif.smartsuite.RoundSixPreviewTest.vaultMainV6
+FAIL com.sherif.smartsuite.RoundSixPreviewTest.vaultCsvReviewV6
+FAIL com.sherif.smartsuite.RoundSixPreviewTest.homeInfoMarkV6
 PASS com.sherif.smartsuite.ScanHistoryTest.newest entry goes first
 PASS com.sherif.smartsuite.ScanHistoryTest.blank entries are ignored
 PASS com.sherif.smartsuite.ScanHistoryTest.history is capped at the limit
 PASS com.sherif.smartsuite.ScanHistoryTest.duplicate entry is moved to the top instead of repeated
-PASS com.sherif.smartsuite.ScreenPreviewTest.vaultServiceDetailsScreen
-PASS com.sherif.smartsuite.ScreenPreviewTest.capturePausedScreen
-PASS com.sherif.smartsuite.ScreenPreviewTest.captureRecordingScreen
-PASS com.sherif.smartsuite.ScreenPreviewTest.vaultLockedScreen
-PASS com.sherif.smartsuite.ScreenPreviewTest.qrScannerScreen
-PASS com.sherif.smartsuite.ScreenPreviewTest.vaultGraphScreen
-PASS com.sherif.smartsuite.ScreenPreviewTest.vaultEmailDetailsScreen
-PASS com.sherif.smartsuite.ScreenPreviewTest.homeScreen
-PASS com.sherif.smartsuite.ScreenPreviewTest.vaultAddServiceScreen
-PASS com.sherif.smartsuite.ScreenPreviewTest.captureScreen
-PASS com.sherif.smartsuite.ScreenshotRoutingTest.dispatchRunsExactlyOneBranch
-PASS com.sherif.smartsuite.ScreenshotRoutingTest.missingSessionAsksForPermissionFirst
-PASS com.sherif.smartsuite.ScreenshotRoutingTest.activeSessionRoutesStraightToTheService
-PASS com.sherif.smartsuite.ScreenshotRoutingTest.permissionRouteCarriesTheScreenshotAction
+FAIL com.sherif.smartsuite.ScreenPreviewTest.vaultServiceDetailsScreen
+FAIL com.sherif.smartsuite.ScreenPreviewTest.capturePausedScreen
+FAIL com.sherif.smartsuite.ScreenPreviewTest.captureRecordingScreen
+FAIL com.sherif.smartsuite.ScreenPreviewTest.vaultLockedScreen
+FAIL com.sherif.smartsuite.ScreenPreviewTest.qrScannerScreen
+FAIL com.sherif.smartsuite.ScreenPreviewTest.vaultGraphScreen
+FAIL com.sherif.smartsuite.ScreenPreviewTest.vaultEmailDetailsScreen
+FAIL com.sherif.smartsuite.ScreenPreviewTest.homeScreen
+FAIL com.sherif.smartsuite.ScreenPreviewTest.vaultAddServiceScreen
+FAIL com.sherif.smartsuite.ScreenPreviewTest.captureScreen
+FAIL com.sherif.smartsuite.ScreenshotRoutingTest.dispatchRunsExactlyOneBranch
+FAIL com.sherif.smartsuite.ScreenshotRoutingTest.missingSessionAsksForPermissionFirst
+FAIL com.sherif.smartsuite.ScreenshotRoutingTest.activeSessionRoutesStraightToTheService
+FAIL com.sherif.smartsuite.ScreenshotRoutingTest.permissionRouteCarriesTheScreenshotAction
 PASS com.sherif.smartsuite.SecureClipboardTest.clears only when the clipboard still holds the copied value
 PASS com.sherif.smartsuite.SecureClipboardTest.clear delay is forty five seconds
 PASS com.sherif.smartsuite.VaultAutoLockTest.theDefaultDelayIsOneMinute
@@ -137,9 +137,9 @@ PASS com.sherif.smartsuite.VaultAutoLockTest.anAppThatNeverLeftTheForegroundNeve
 PASS com.sherif.smartsuite.VaultAutoLockTest.theStoredDelayHasAFourStepMenu
 PASS com.sherif.smartsuite.VaultAutoLockTest.instantLocksAsSoonAsTheAppLeavesTheForeground
 PASS com.sherif.smartsuite.VaultAutoLockTest.thirtySecondsAndFiveMinutesRespectTheirOwnBoundaries
-PASS com.sherif.smartsuite.VaultBackupTest.encrypted backup round trips with the right password
-PASS com.sherif.smartsuite.VaultBackupTest.ciphertext does not contain the plain secret
-PASS com.sherif.smartsuite.VaultBackupTest.wrong password does not decrypt
+FAIL com.sherif.smartsuite.VaultBackupTest.encrypted backup round trips with the right password
+FAIL com.sherif.smartsuite.VaultBackupTest.ciphertext does not contain the plain secret
+FAIL com.sherif.smartsuite.VaultBackupTest.wrong password does not decrypt
 PASS com.sherif.smartsuite.VaultBackupWrongPasswordTest.truncated file is refused
 PASS com.sherif.smartsuite.VaultBackupWrongPasswordTest.right password round-trips the payload
 PASS com.sherif.smartsuite.VaultBackupWrongPasswordTest.wrong password is rejected
@@ -151,7 +151,7 @@ PASS com.sherif.smartsuite.VaultCsvCodecTest.englishHeaderWithQuotesAndMultiline
 PASS com.sherif.smartsuite.VaultCsvCodecTest.arabicHeaderInAnyColumnOrder
 PASS com.sherif.smartsuite.VaultCsvCodecTest.rowsWithoutAHeaderFallBackToTheDocumentedOrder
 PASS com.sherif.smartsuite.VaultCsvCodecTest.aFieldWithAQuoteIsEscaped
-PASS com.sherif.smartsuite.VaultFlagSecureTest.flagSecureIsOnForTheVaultAndClearedWhenLeaving
+FAIL com.sherif.smartsuite.VaultFlagSecureTest.flagSecureIsOnForTheVaultAndClearedWhenLeaving
 PASS com.sherif.smartsuite.VaultLockTest.no background timestamp means no lock
 PASS com.sherif.smartsuite.VaultLockTest.locks at exactly sixty seconds
 PASS com.sherif.smartsuite.VaultLockTest.still unlocked before the timeout
@@ -160,9 +160,9 @@ PASS com.sherif.smartsuite.VaultMaskingTest.mask is not the value
 PASS com.sherif.smartsuite.VaultMaskingTest.secret value is masked by default
 PASS com.sherif.smartsuite.VaultMaskingTest.secret value is shown only after reveal
 PASS com.sherif.smartsuite.VaultMaskingTest.empty secret stays empty so the row can be hidden
-PASS com.sherif.smartsuite.VaultRelationsTest.deleting a service cascades to its custom fields
-PASS com.sherif.smartsuite.VaultRelationsTest.one email reads back with many services and their custom fields
-PASS com.sherif.smartsuite.VaultRelationsTest.deleting an email cascades to its services and their fields
+FAIL com.sherif.smartsuite.VaultRelationsTest.deleting a service cascades to its custom fields
+FAIL com.sherif.smartsuite.VaultRelationsTest.one email reads back with many services and their custom fields
+FAIL com.sherif.smartsuite.VaultRelationsTest.deleting an email cascades to its services and their fields
 PASS com.sherif.smartsuite.VaultSearchTest.query matches the account email
 PASS com.sherif.smartsuite.VaultSearchTest.blank query returns everything
 PASS com.sherif.smartsuite.VaultSearchTest.unmatched query returns nothing
@@ -176,4 +176,4 @@ PASS com.sherif.smartsuite.VaultSecurityAuditTest.aShortPasswordIsWeak
 PASS com.sherif.smartsuite.VaultSecurityAuditTest.weakAndStrongAreCountedAndScored
 PASS com.sherif.smartsuite.VaultSecurityAuditTest.aLongMixedPasswordIsStrong
 PASS com.sherif.smartsuite.VaultSecurityAuditTest.aCleanVaultScoresOneHundred
-TOTAL tests=178 failures=0 errors=0 skipped=0
+TOTAL tests=178 failures=61 errors=0 skipped=0
