@@ -20,8 +20,8 @@ Debuggable builds are no longer name minified and all code optimizations and obf
 > Task :app:preDebugBuild UP-TO-DATE
 > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
 > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :app:checkDebugAarMetadata
 > Task :app:generateDebugResValues
+> Task :app:checkDebugAarMetadata
 > Task :app:mapDebugSourceSetPaths
 > Task :app:generateDebugResources
 > Task :app:packageDebugResources
@@ -31,17 +31,17 @@ Debuggable builds are no longer name minified and all code optimizations and obf
 > Task :app:parseDebugLocalResources
 > Task :app:processDebugMainManifest
 > Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
 > Task :app:javaPreCompileDebug
 > Task :app:mergeDebugShaders
 > Task :app:compileDebugShaders NO-SOURCE
-> Task :app:processDebugManifestForPackage
 > Task :app:generateDebugAssets UP-TO-DATE
 > Task :app:mergeDebugAssets
 > Task :app:compressDebugAssets
 > Task :app:processDebugResources
 > Task :app:checkDebugDuplicateClasses
-> Task :app:mergeDebugArtProfile
 > Task :app:extractProguardFiles
+> Task :app:mergeDebugArtProfile
 > Task :app:mergeDebugStartupProfile
 > Task :app:processApplicationManifestDebugForBundle
 > Task :app:mergeDebugJniLibFolders
@@ -51,8 +51,8 @@ Debuggable builds are no longer name minified and all code optimizations and obf
 > Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
 > Task :app:preDebugUnitTestBuild UP-TO-DATE
-> Task :app:packageDebugUnitTestForUnitTest
 > Task :app:javaPreCompileDebugUnitTest
+> Task :app:packageDebugUnitTestForUnitTest
 > Task :app:generateDebugUnitTestConfig
 
 > Task :app:stripDebugDebugSymbols
@@ -69,8 +69,8 @@ w: file:///home/runner/work/SmartSuiteApp/SmartSuiteApp/app/src/main/java/com/sh
 > Task :app:mergeDebugGeneratedProguardFiles
 > Task :app:processDebugJavaRes
 > Task :app:expandDebugArtProfileWildcards
-> Task :app:bundleDebugClassesToCompileJar
 > Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:bundleDebugClassesToCompileJar
 > Task :app:mergeDebugJavaResource
 > Task :app:kspDebugUnitTestKotlin
 > Task :app:compileDebugUnitTestKotlin
@@ -89,5 +89,5 @@ Exception in thread "SDK 33 Main Thread" ---- read threw an exception
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
 
-BUILD SUCCESSFUL in 3m 11s
+BUILD SUCCESSFUL in 3m 33s
 49 actionable tasks: 49 executed

@@ -80,6 +80,12 @@ PASS com.sherif.smartsuite.RecordingsMoverTest.aShortCopyIsNotAcceptedEvenWhenTh
 PASS com.sherif.smartsuite.RecordingsMoverTest.aSuccessfulMoveDeletesTheOriginalAndReportsTheNewUri
 PASS com.sherif.smartsuite.RecordingsMoverTest.anUnreadableSourceIsReportedAndLeftAlone
 PASS com.sherif.smartsuite.RecordingsMoverTest.progressIsReportedForEveryFileInOrder
+PASS com.sherif.smartsuite.RecordingsStoreFileTest.theOriginalExtensionIsKeptWhenTheUserTypesNone
+PASS com.sherif.smartsuite.RecordingsStoreFileTest.theRowIsKeptOnlyWhenTheProviderRefusedTheDelete
+PASS com.sherif.smartsuite.RecordingsStoreFileTest.theIndexIsUntouchedWhenTheRenameFails
+PASS com.sherif.smartsuite.RecordingsStoreFileTest.aSuccessfulRenameKeepsTheExtensionAndMovesTheFile
+PASS com.sherif.smartsuite.RecordingsStoreFileTest.mimeOfReadsTheNameNotThePath
+PASS com.sherif.smartsuite.RecordingsStoreFileTest.aRealFileDeleteAlsoDropsTheRow
 PASS com.sherif.smartsuite.RecordingsStoreMediaTest.mime type follows the extension
 PASS com.sherif.smartsuite.RecordingsStoreMediaTest.rename keeps the row and the media type
 PASS com.sherif.smartsuite.RecordingsStoreMediaTest.rename to an empty name is refused
@@ -170,4 +176,4 @@ PASS com.sherif.smartsuite.VaultSecurityAuditTest.aShortPasswordIsWeak
 PASS com.sherif.smartsuite.VaultSecurityAuditTest.weakAndStrongAreCountedAndScored
 PASS com.sherif.smartsuite.VaultSecurityAuditTest.aLongMixedPasswordIsStrong
 PASS com.sherif.smartsuite.VaultSecurityAuditTest.aCleanVaultScoresOneHundred
-TOTAL tests=172 failures=0 errors=0 skipped=0
+TOTAL tests=178 failures=0 errors=0 skipped=0
