@@ -20,23 +20,23 @@ Debuggable builds are no longer name minified and all code optimizations and obf
 > Task :app:preDebugBuild UP-TO-DATE
 > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
 > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :app:generateDebugResValues
 > Task :app:checkDebugAarMetadata
+> Task :app:generateDebugResValues
 > Task :app:mapDebugSourceSetPaths
 > Task :app:generateDebugResources
 > Task :app:packageDebugResources
-> Task :app:mergeDebugResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
+> Task :app:mergeDebugResources
 > Task :app:parseDebugLocalResources
 > Task :app:processDebugMainManifest
 > Task :app:processDebugManifest
-> Task :app:processDebugManifestForPackage
 > Task :app:javaPreCompileDebug
 > Task :app:mergeDebugShaders
 > Task :app:compileDebugShaders NO-SOURCE
 > Task :app:generateDebugAssets UP-TO-DATE
 > Task :app:mergeDebugAssets
+> Task :app:processDebugManifestForPackage
 > Task :app:compressDebugAssets
 > Task :app:processDebugResources
 > Task :app:checkDebugDuplicateClasses
@@ -55,7 +55,7 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :app:kspDebugKotlin
 
 > Task :app:compileDebugKotlin
-w: file:///home/runner/work/SmartSuiteApp/SmartSuiteApp/app/src/main/java/com/sherif/smartsuite/capture/ScreenCaptureService.kt:377:9 'fun stopForeground(p0: Boolean): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/SmartSuiteApp/SmartSuiteApp/app/src/main/java/com/sherif/smartsuite/capture/ScreenCaptureService.kt:373:9 'fun stopForeground(p0: Boolean): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/SmartSuiteApp/SmartSuiteApp/app/src/main/java/com/sherif/smartsuite/freeze/FreezePermissions.kt:51:20 'fun checkOpNoThrow(p0: String, p1: Int, p2: String): Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/SmartSuiteApp/SmartSuiteApp/app/src/main/java/com/sherif/smartsuite/ui/screens/VaultGraphScreen.kt:535:29 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
 
@@ -70,7 +70,7 @@ w: file:///home/runner/work/SmartSuiteApp/SmartSuiteApp/app/src/main/java/com/sh
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
 
-BUILD SUCCESSFUL in 2m 48s
+BUILD SUCCESSFUL in 2m 28s
 38 actionable tasks: 38 executed
 
 > Configure project :app
@@ -104,10 +104,10 @@ Debuggable builds are no longer name minified and all code optimizations and obf
 > Task :app:javaPreCompileDebugUnitTest
 > Task :app:mergeDebugAssets UP-TO-DATE
 > Task :app:packageDebugUnitTestForUnitTest
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:bundleDebugClassesToCompileJar
 > Task :app:generateDebugUnitTestConfig
 > Task :app:processDebugJavaRes UP-TO-DATE
-> Task :app:bundleDebugClassesToCompileJar
-> Task :app:bundleDebugClassesToRuntimeJar
 > Task :app:kspDebugUnitTestKotlin
 > Task :app:compileDebugUnitTestKotlin
 > Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
@@ -119,5 +119,5 @@ Exception in thread "SDK 33 Main Thread" ---- read threw an exception
 Exception in thread "SDK 33 Main Thread" ---- read threw an exception
 --- Failed to create image decoder with message 'unimplemented'
 
-BUILD SUCCESSFUL in 1m 2s
+BUILD SUCCESSFUL in 56s
 29 actionable tasks: 9 executed, 20 up-to-date
