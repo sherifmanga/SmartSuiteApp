@@ -41,8 +41,18 @@ jobs:
           tail -c 400000 build.log > dist/build.log 2>/dev/null || true
           cp test-summary.txt dist/test-summary.txt 2>/dev/null || true
           ls -l app/build/outputs/roborazzi > dist/previews.txt 2>/dev/null || true
-          sha256sum app/build/outputs/apk/debug/app-debug.apk > dist/apk.txt 2>/dev/null || true
-          stat -c '%s bytes' app/build/outputs/apk/debug/app-debug.apk >> dist/apk.txt 2>/dev/null || true
+          # Split APKs are named and placed by AGP, so find them instead of guessing.
+          find app/build/outputs -name '*.apk' > dist/apk-files.txt 2>/dev/null || true
+          TARGET=$(find app/build/outputs -name '*arm64*.apk' | head -1)
+          [ -n "$TARGET" ] || TARGET=$(find app/build/outputs -name '*.apk' | head -1)
+          if [ -n "$TARGET" ]; then
+            sha256sum "$TARGET" > dist/apk.txt
+            stat -c '%s bytes' "$TARGET" >> dist/apk.txt
+          fi
+          : > dist/apk-sizes.txt
+          for f in $(find app/build/outputs -name '*.apk'); do
+            echo "$f $(stat -c '%s' "$f") $(sha256sum "$f" | cut -d' ' -f1)" >> dist/apk-sizes.txt
+          done
           git config user.name "ci"
           git config user.email "ci@users.noreply.github.com"
           git add -A dist
@@ -64,5 +74,5 @@ jobs:
           tag_name: b${{ github.run_number }}
           name: Build ${{ github.run_number }}
           files: |
-            app/build/outputs/apk/debug/app-debug.apk
+            app/build/outputs/apk/debug/*.apk
             app/build/outputs/roborazzi/*.png
