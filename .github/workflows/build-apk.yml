@@ -30,7 +30,13 @@ jobs:
         run: |
           chmod +x gradlew
           set -o pipefail
-          ./gradlew assembleDebug testDebugUnitTest --stacktrace 2>&1 | tee build.log
+          ./gradlew assembleDebug --stacktrace 2>&1 | tee build.log
+          # Robolectric fetches its android-all jar from Maven on first run; a transient network
+          # failure there is not a test failure, so the suite gets one retry before we call it red.
+          ./gradlew testDebugUnitTest --stacktrace 2>&1 | tee -a build.log || {
+            echo "test run failed, retrying once" | tee -a build.log
+            ./gradlew testDebugUnitTest --stacktrace 2>&1 | tee -a build.log
+          }
       - name: Summary
         if: always()
         run: python3 scripts/test-summary.py > test-summary.txt 2>&1 || true
