@@ -1,0 +1,2 @@
+app/build/outputs/apk/debug/app-arm64-v8a-debug.apk 20701326 0c4f84d2e5499edd8b20e6d2d03d74ceb536720ade01c2e1feda188a98c44768
+app/build/outputs/apk/debug/app-armeabi-v7a-debug.apk 17628764 6f7590bdd35ad61132fe7da4ee0c090a725d81fd4eba283e5a0642b2083aa1e0
